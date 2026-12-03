@@ -24,6 +24,7 @@ import { usesBeslistijdTimer } from '@data/episodes/motor';
 import { okBesluitKeuze, pilotLockedCards } from './besluitRules';
 import { chatTimeLabel } from './chatHelpers';
 import { INTRO_EIGEN_MAX } from './introAntwoord';
+import { normalizeTussenAntwoorden, sliceTussenAntwoord } from './tussenTafelAntwoord';
 import { applyDilemmaHidden, applyHiddenAfterRound } from './hiddenMeters';
 import { phaseAfterBesluitConfirm, phaseAfterGesprek } from './gesprekFlow';
 import { validateGesprekOpslaan, type GesprekskaartExportEntry } from '@data/schemas/gesprekskaart.schema';
@@ -70,6 +71,7 @@ export type GameAction =
   | { type: 'START_ROUND_2' }
   | { type: 'SET_GOK'; id: string }
   | { type: 'SET_INTRO_EIGEN_TEKST'; value: string }
+  | { type: 'SET_TUSSEN_TAFEL_ANTWOORD'; index: number; value: string }
   | { type: 'TOGGLE_TIJDGEEST_GELUID' }
   | { type: 'START_EPISODE'; episode: import('@data/episodes/meta').EpisodeId }
   | { type: 'SKIP_EPISODE_TRAILER'; markSeen: boolean }
@@ -546,6 +548,13 @@ export function gameReducer(state: GameUiState, action: GameAction): GameUiState
       return { ...state, gok: action.id };
     case 'SET_INTRO_EIGEN_TEKST':
       return { ...state, introEigenTekst: action.value.slice(0, INTRO_EIGEN_MAX) };
+    case 'SET_TUSSEN_TAFEL_ANTWOORD': {
+      const antwoorden = normalizeTussenAntwoorden(state.episode, state.tussenTafelAntwoorden);
+      if (action.index < 0 || action.index >= antwoorden.length) return state;
+      const next = [...antwoorden];
+      next[action.index] = sliceTussenAntwoord(action.value);
+      return { ...state, tussenTafelAntwoorden: next };
+    }
     case 'TOGGLE_TIJDGEEST_GELUID':
       return { ...state, tijdgeestGeluidAan: !state.tijdgeestGeluidAan };
     case 'TICK': {

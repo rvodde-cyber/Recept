@@ -76,6 +76,9 @@ export function migrateGameState(raw: unknown): GameUiState | null {
     filmKind: s.filmKind ?? null,
     gok: s.gok ?? null,
     introEigenTekst: typeof s.introEigenTekst === 'string' ? s.introEigenTekst : '',
+    tussenTafelAntwoorden: Array.isArray(s.tussenTafelAntwoorden)
+      ? s.tussenTafelAntwoorden.map((x) => (typeof x === 'string' ? x : ''))
+      : [],
     gesprekskaarten: s.gesprekskaarten ?? [],
     hulpvraag: s.hulpvraag ?? null,
     hiddenBeginDeel:

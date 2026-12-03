@@ -122,6 +122,7 @@ export function freshEpisode(episode: EpisodeId): GameUiState {
     filmKind: null,
     gok: null,
     introEigenTekst: '',
+    tussenTafelAntwoorden: [],
     gesprekskaarten: [],
     hulpvraag: null,
   };

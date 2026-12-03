@@ -100,6 +100,8 @@ export interface GameUiState {
   gok: string | null;
   /** Optioneel eigen antwoord op het INTRO-scherm (pauzekaart) */
   introEigenTekst: string;
+  /** Optionele antwoorden op tafelvragen tussenkaart (na ronde 1) */
+  tussenTafelAntwoorden: string[];
   /** Teamgesprekken (ronde 1) voor docent/export */
   gesprekskaarten: GesprekskaartExportEntry[];
   /** Onderwijs-hulpvraag na pauzekaart */
