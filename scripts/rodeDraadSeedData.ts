@@ -23,11 +23,11 @@ export const RODE_DRAAD_KAARTEN: Record<EpisodeId, { r1: string[]; r2: string[] 
 
 /** Afwijkende kant per deel (controle in `--check`, niet tegen motor forceren). */
 const GEWENSTE_KANT: Record<EpisodeId, string> = {
-  1: 'resultaat',
-  2: 'evenwicht',
+  1: 'evenwicht',
+  2: 'regels',
   3: 'resultaat',
   4: 'mens',
-  5: 'evenwicht',
+  5: 'mens',
 };
 
 export function buildTerugblikGeschiedenisVoorDelen(episodes: EpisodeId[]): TerugblikExportEntry[] {

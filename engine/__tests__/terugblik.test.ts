@@ -39,8 +39,12 @@ describe('terugblik regels', () => {
     expect(bepaalKant({ mens: 1, regels: 0, resultaat: 4 })).toBe('resultaat');
   });
 
-  it('evenwicht bij gelijkspel 3-2', () => {
-    expect(bepaalKant({ mens: 3, regels: 2, resultaat: 1 })).toBe('evenwicht');
+  it('dominant mens bij 3-2-1 zonder voorsprong-eis (5d)', () => {
+    expect(bepaalKant({ mens: 3, regels: 2, resultaat: 1 })).toBe('mens');
+  });
+
+  it('evenwicht bij twee kanten ≥3', () => {
+    expect(bepaalKant({ mens: 3, regels: 3, resultaat: 0 })).toBe('evenwicht');
   });
 
   it('evenwicht als alle tellingen gelijk verdeeld', () => {

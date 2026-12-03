@@ -2,7 +2,8 @@ import { episodeContent } from '@data/episodes/content';
 import type { EpisodeId } from '@data/episodes/meta';
 import { WAARDEN } from '@data/schemas/gesprekskaart.schema';
 import type { GameUiState } from '../uiTypes';
-import { GELIJK_MARGE, KANT_DREMPEL_MIN, KANT_VOORSPRONG_MIN } from './config';
+import { hoofdkantVoorKaart } from '@data/terugblik/hoofdkant';
+import { GELIJK_MARGE, KANT_DREMPEL_MIN } from './config';
 import { kantenVoorKaart } from './interventieKant';
 import type { TerugblikDeelResult, TerugblikKant, TerugblikTellingen, VerborgenRichting } from './types';
 
@@ -14,19 +15,10 @@ export function verborgenRichtingVoor(begin: number, eind: number): VerborgenRic
 }
 
 export function bepaalKant(tellingen: Omit<TerugblikTellingen, 'evenwicht'>): TerugblikKant {
-  const ranked = (['mens', 'regels', 'resultaat'] as const)
-    .map((k) => ({ k, n: tellingen[k] }))
-    .sort((a, b) => b.n - a.n);
-  const eerste = ranked[0];
-  const tweede = ranked[1];
-  if (
-    eerste &&
-    tweede &&
-    eerste.n >= KANT_DREMPEL_MIN &&
-    eerste.n - tweede.n >= KANT_VOORSPRONG_MIN
-  ) {
-    return eerste.k;
-  }
+  const dominant = (['mens', 'regels', 'resultaat'] as const).filter(
+    (k) => tellingen[k] >= KANT_DREMPEL_MIN,
+  );
+  if (dominant.length === 1) return dominant[0]!;
   return 'evenwicht';
 }
 
@@ -48,10 +40,11 @@ export function tellingenVoorKeuzes(
 ): Omit<TerugblikTellingen, 'evenwicht'> {
   const t: Omit<TerugblikTellingen, 'evenwicht'> = { mens: 0, regels: 0, resultaat: 0 };
   for (const id of cardIds) {
-    for (const k of kantenVoorKaart(episode, id)) {
-      if (k === 'evenwicht') continue;
-      t[k] += 1;
-    }
+    const tags = kantenVoorKaart(episode, id);
+    const hoofd = hoofdkantVoorKaart(episode, id);
+    if (tags.includes('mens') || hoofd === 'mens') t.mens += 1;
+    if (hoofd === 'regels') t.regels += 1;
+    if (hoofd === 'resultaat') t.resultaat += 1;
   }
   return t;
 }

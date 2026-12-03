@@ -2,6 +2,7 @@ import { episodeContent } from '@data/episodes/content';
 import { WAARDEN } from '@data/schemas/gesprekskaart.schema';
 import { waardeLabels } from '../teamExport';
 import type { GameUiState } from '../uiTypes';
+import { KANT_DREMPEL_MIN } from './config';
 import type { TerugblikKant, TerugblikTellingen, VerborgenRichting } from './types';
 
 export const EERLIJKHEID_UITLEG =
@@ -49,7 +50,9 @@ function opsommingKanten(labels: string[]): string {
 }
 
 export function evenwichtObservatie(tellingen: Omit<TerugblikTellingen, 'evenwicht'>): string {
-  const aanwezig = (['mens', 'regels', 'resultaat'] as const).filter((k) => tellingen[k] >= 1);
+  const kanten = ['mens', 'regels', 'resultaat'] as const;
+  const sterk = kanten.filter((k) => tellingen[k] >= KANT_DREMPEL_MIN);
+  const aanwezig = sterk.length > 0 ? sterk : kanten.filter((k) => tellingen[k] >= 1);
   if (aanwezig.length === 0) {
     return 'Het valt op dat geen van jullie keuzes in dit deel duidelijk één kant steunde.';
   }

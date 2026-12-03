@@ -39,7 +39,7 @@ Per gekozen interventie (twee per ronde, vier per deel):
 Meerdere kanten per kaart mogelijk; optionele `KANT_OVERRIDE` in `data/terugblik/kantOverrides.ts`.  
 **A4 demo:** vaste mapping `DEMO_A4_KANTEN` op kaarten A–J.
 
-**Deelpatroon:** tel kanten over vier keuzes. Dominant als telling ≥ 3 én minstens 2 hoger dan de tweede; anders `evenwicht`. Drempels in `config.ts` (voorlopig; kalibreren na speeltest).
+**Deelpatroon (5d, dec 2026):** per kaart één **hoofdkant** voor regels/resultaat (`data/terugblik/hoofdkant.ts`). **Mens** telt als de kaart een mens-tag heeft (`interventieKant`) óf hoofdkant mens. Dominant als **precies één** kant telling ≥ 3; anders `evenwicht`. Geen voorsprong-eis meer. A4: `DEMO_A4_HOOFDKANT` + `DEMO_A4_KANTEN` voor mens.
 
 **Verborgen richting:** eindstand − beginstand dit deel; marge `GELIJK_MARGE = 3` engine-punten → omhoog / omlaag / gelijk (alleen in woorden op teamscherm).
 
