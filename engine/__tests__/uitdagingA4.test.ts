@@ -9,11 +9,11 @@ describe('DE UITDAGING — A4', () => {
     expect(INTRO_TEKSTEN[4].hint).toBe(A4_HINT);
   });
 
-  it('andere delen ongewijzigd t.o.v. vaste hints', () => {
+  it('andere delen: nieuwe uitdagingsteksten', () => {
     expect(INTRO_TEKSTEN[1].hint).toContain('familietafel');
-    expect(INTRO_TEKSTEN[2].hint).toContain('lopende band');
+    expect(INTRO_TEKSTEN[2].hint).toContain('één gebaar');
     expect(INTRO_TEKSTEN[3].hint).toContain('zwijgt');
     expect(INTRO_TEKSTEN[5].hint).toContain('gemeten');
-    expect(INTRO_TEKSTEN[2].hint).toContain('Bedenk eens');
+    expect(INTRO_TEKSTEN[2].hint).not.toContain('Bedenk eens');
   });
 });

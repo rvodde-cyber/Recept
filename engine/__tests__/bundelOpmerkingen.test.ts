@@ -12,11 +12,11 @@ import { GlossaryModal } from '../../src/components/modals/GlossaryModal';
 const ROOT = resolve(import.meta.dirname, '../..');
 
 const HINTS: Record<1 | 2 | 3 | 4 | 5, string> = {
-  1: 'Let op wat er aan de familietafel wordt gezegd en wat niet. Wie is erbij, en wie kan niet meebeslissen? Ook wat niet wordt gezegd, heeft invloed.',
-  2: 'Eerst maakte je als medewerker een compleet worstenbroodje, waar je trots op kon zijn. Nu is je werk teruggebracht tot steeds dezelfde handeling aan een lopende band. Bedenk eens wat dat met mensen doet.',
-  3: 'Aan de vergadertafel praten sommige mensen veel en zwijgen anderen. Bedenk eens waarom iemand zwijgt, en wat jullie daardoor niet te horen krijgen.',
+  1: 'Wie zit er aan de familietafel, en wie niet, terwijl het hen wel raakt? En wat wordt er niet hardop gezegd, maar speelt wel mee?',
+  2: 'Wat doet het met iemand als het werk uit één gebaar bestaat, duizenden keren per dag? En waar in de cijfers van de fabriek zie je dat terug, en waar niet?',
+  3: 'Wie praat er aan de vergadertafel veel, en wie zwijgt? Waarom zou iemand zwijgen, en wat weten jullie daardoor niet?',
   4: 'Het dashboard laat cijfers zien. Waar komen deze cijfers vandaan, en wie heeft ze ingevoerd? En wat wordt er niet gemeten, terwijl het voor jullie wel belangrijk is?',
-  5: 'In dit bedrijf wordt alles gemeten. Bedenk eens wat zich niet laat meten, en wat daarvan nog over is sinds de schuur.',
+  5: 'In dit bedrijf wordt alles gemeten. Wat is belangrijk maar laat zich niet meten? En wat daarvan was er in de schuur nog wel, en nu niet meer?',
 };
 
 function walkTs(dir: string, acc: string[] = []): string[] {
@@ -135,7 +135,7 @@ describe('bundel opmerkingen 1–3', () => {
 describe('gewone taal — A4 r2 en gesprekskaart', () => {
   it('(c) A4 hint ronde 2 uit intros.nl.ts; geen Groei voelt', () => {
     const hint =
-      'Er komen steeds meer regels en formulieren. Bedenk eens wie daar last van heeft, en wie er eigenlijk om gevraagd heeft.';
+      'Er komen steeds meer regels en formulieren. Wie heeft daar last van? En wie heeft er eigenlijk om gevraagd?';
     expect(INTRO_TEKSTEN[4].hintRonde2).toBe(hint);
     const corpus = spelerTekstCorpus();
     expect(corpus).not.toContain('Groei voelt als succes');
