@@ -98,6 +98,8 @@ export interface GameUiState {
   trailerGezien: Partial<Record<EpisodeId, boolean>>;
   filmKind: FilmKind | null;
   gok: string | null;
+  /** Optioneel eigen antwoord op het INTRO-scherm (pauzekaart) */
+  introEigenTekst: string;
   /** Teamgesprekken (ronde 1) voor docent/export */
   gesprekskaarten: GesprekskaartExportEntry[];
   /** Onderwijs-hulpvraag na pauzekaart */

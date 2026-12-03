@@ -66,6 +66,83 @@ describe('spelersteksten', () => {
     expect(corpusFromExports().toLowerCase()).not.toContain('managementteam');
   });
 
+  it('geen “WAT ER GEBEURDE” in spelteksten (src, content, data)', () => {
+    const dirs = [join(ROOT, 'content'), join(ROOT, 'data'), join(ROOT, 'src')];
+    const hits: string[] = [];
+    const scan = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const p = join(dir, name);
+        if (statSync(p).isDirectory()) {
+          if (name === 'node_modules') continue;
+          scan(p);
+        } else if ((name.endsWith('.ts') || name.endsWith('.tsx')) && !name.includes('.test.')) {
+          const text = readFileSync(p, 'utf8');
+          if (text.includes('WAT ER GEBEURDE')) {
+            hits.push(relative(ROOT, p));
+          }
+        }
+      }
+    };
+    for (const d of dirs) scan(d);
+    expect(hits, hits.join('\n') || 'geen hits').toEqual([]);
+  });
+
+  it('geen “onder tafel” in spelteksten (src, content, data)', () => {
+    const dirs = [
+      join(ROOT, 'content'),
+      join(ROOT, 'data'),
+      join(ROOT, 'src'),
+    ];
+    const hits: string[] = [];
+    const scan = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const p = join(dir, name);
+        if (statSync(p).isDirectory()) {
+          if (name === 'node_modules') continue;
+          scan(p);
+        } else if ((name.endsWith('.ts') || name.endsWith('.tsx')) && !name.includes('.test.')) {
+          const lines = readFileSync(p, 'utf8').split('\n');
+          for (const line of lines) {
+            const t = line.trim();
+            if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*')) continue;
+            if (/onder tafel/i.test(line)) {
+              hits.push(`${relative(ROOT, p)}: ${t.slice(0, 80)}`);
+            }
+          }
+        }
+      }
+    };
+    for (const d of dirs) scan(d);
+    expect(hits, hits.join('\n') || 'geen hits').toEqual([]);
+  });
+
+  it('geen “voorspel” in zichtbare spelteksten (src, content, data)', () => {
+    const dirs = [join(ROOT, 'content'), join(ROOT, 'data'), join(ROOT, 'src')];
+    const allow =
+      /('voorspel'|"voorspel")|voorspelling|VoorspelPhase|VoorSpel|from ['"].*VoorspelPhase|phase === 'voorspel'/i;
+    const hits: string[] = [];
+    const scan = (dir: string) => {
+      for (const name of readdirSync(dir)) {
+        const p = join(dir, name);
+        if (statSync(p).isDirectory()) {
+          if (name === 'node_modules') continue;
+          scan(p);
+        } else if ((name.endsWith('.ts') || name.endsWith('.tsx')) && !name.includes('.test.')) {
+          const lines = readFileSync(p, 'utf8').split('\n');
+          for (const line of lines) {
+            const t = line.trim();
+            if (t.startsWith('//') || t.startsWith('*') || t.startsWith('/*')) continue;
+            if (!/voorspel/i.test(line)) continue;
+            if (allow.test(line)) continue;
+            hits.push(`${relative(ROOT, p)}: ${t.slice(0, 100)}`);
+          }
+        }
+      }
+    };
+    for (const d of dirs) scan(d);
+    expect(hits, hits.join('\n') || 'geen hits').toEqual([]);
+  });
+
   it('introOpdrachtKern zonder en met naam', () => {
     expect(introOpdrachtKern('')).toContain('Jullie zijn de jongere zus van Harrie');
     expect(introOpdrachtKern('')).not.toContain('Jullie zijn ,');

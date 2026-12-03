@@ -10,8 +10,10 @@ import { ConceptDocentBanner } from '../../components/ConceptDocentBanner';
 import { HulpvraagBeeld } from '../../components/HulpvraagBeeld';
 import { HulpvraagOpdrachtbalk } from '../../components/HulpvraagOpdrachtbalk';
 import { useDocentMode } from '../../hooks/useDocentMode';
+import { eindeNaHulpvraag } from '../../game/hulpvraagFlow';
 import type { GameAction } from '../../game/gameReducer';
 import type { GameUiState } from '../../game/uiTypes';
+import { loadNabesprekingActief } from '../../lib/nabesprekingSettings';
 
 export function HulpvraagPhase({ state, dispatch }: { state: GameUiState; dispatch: (a: GameAction) => void }) {
   const item = hulpvraagVoor(state.episode);
@@ -35,6 +37,7 @@ export function HulpvraagPhase({ state, dispatch }: { state: GameUiState; dispat
   };
 
   const tint = meta.periodKey ? `var(--period-tint, #2a3440)` : '#2a3440';
+  const nabesprekingActief = loadNabesprekingActief();
 
   return (
     <>
@@ -80,16 +83,20 @@ export function HulpvraagPhase({ state, dispatch }: { state: GameUiState; dispat
             <div ref={opdrachtRef}>
               <HulpvraagOpdrachtbalk item={item} playerName={state.playerName} />
               <div className="filmbtns">
-                <button
-                  type="button"
-                  className="btn gold big"
-                  onClick={() => dispatch({ type: 'SET_PHASE', phase: 'nabespreking' })}
-                >
-                  Naar de nabespreking
-                </button>
-                <button type="button" className="btn ghost" onClick={() => dispatch({ type: 'EXIT_TO_HOME' })}>
-                  Terug naar afleveringen
-                </button>
+                {nabesprekingActief ? (
+                  <button type="button" className="btn gold big" onClick={() => eindeNaHulpvraag(dispatch)}>
+                    Naar de nabespreking
+                  </button>
+                ) : (
+                  <button type="button" className="btn gold big" onClick={() => dispatch({ type: 'EXIT_TO_HOME' })}>
+                    Terug naar afleveringen
+                  </button>
+                )}
+                {nabesprekingActief ? (
+                  <button type="button" className="btn ghost" onClick={() => dispatch({ type: 'EXIT_TO_HOME' })}>
+                    Terug naar afleveringen
+                  </button>
+                ) : null}
               </div>
             </div>
           ) : null}

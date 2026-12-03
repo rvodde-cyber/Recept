@@ -42,7 +42,7 @@ export const UITLEG_STAPPEN = [
     nr: 1,
     titel: 'Kijk',
     tekst:
-      'Een korte openingsscène start vanzelf. Lees mee wat er hardop wordt gezegd en wat er onder tafel wordt geschreven of geappt.',
+      'Een korte openingsscène start vanzelf. Lees mee wat er hardop wordt gezegd en wat er achter de schermen speelt.',
   },
   {
     nr: 2,
@@ -137,7 +137,7 @@ export const UITLEG_BODY: Record<UitlegSectionId, UitlegBody> = {
     paragraphs: [
       'Een deel (aflevering) heeft twee rondes. In elke ronde doen jullie dezelfde zes stappen.',
       'In ronde 2 komt er vóór de uitkomst een privébericht aan jullie. Dat is een persoonlijk dilemma dat los staat van de rest. Daarover beslist ieder voor zich, met een korte reden.',
-      'Aan het eind van ronde 1 druk je op "Einde van ronde 1". Dan volgt een korte slotscène en daarna een tafelvraag; van daar ga je door naar ronde 2. Aan het eind van ronde 2 druk je op "Einde van dit deel". Dan volgt de slotscène van het hele deel, daarna een korte terugblik (tenzij de docent die uitzet), en vervolgens de pauzekaart met tafelvragen en een voorspelling. Neem daar even de tijd voor.',
+      'Aan het eind van ronde 1 druk je op "Einde van ronde 1". Dan volgt een korte slotscène en daarna een tafelvraag; van daar ga je door naar ronde 2. Aan het eind van ronde 2 druk je op "Einde van dit deel". Dan volgt de slotscène van het hele deel, daarna een korte terugblik (tenzij de docent die uitzet), en vervolgens de pauzekaart met tafelvragen en een intro voor het volgende deel. Neem daar even de tijd voor.',
     ],
     overrideA4: [
       'In deel 4 komen vijf kaarten in plaats van vier; jullie kiezen er nog steeds twee. De gesprekskaart in ronde 1 staat in de demo uit.',
@@ -182,7 +182,7 @@ export const UITLEG_BODY: Record<UitlegSectionId, UitlegBody> = {
       `Het argument (elke ronde). Na jullie keuze schrijven jullie waarom jullie deze twee kiezen (maximaal ${ARGUMENT_MAX} tekens) en wat het sterkste argument is om het juist niet te doen (maximaal ${TEGENARGUMENT_MAX} tekens). Denk ook aan mensen die erop achteruitgaan.`,
       `De gesprekskaart (ronde 1). Een figuur uit het deel zit met een dilemma. Jullie krijgen twee minuten. Leg één zin vast (maximaal ${ONZEZIN_MAX} tekens) en kies maximaal drie van zeven waarden: eerlijkheid, loyaliteit, rechtvaardigheid, zorg, vertrouwen, veiligheid en transparantie. Het gesprek heeft geen effect op de meters.`,
       'Het privébericht (ronde 2). Dit bericht is alleen voor jullie bedoeld. Kies nadenkend en leg kort uit waarom. Schrijf een reden van minstens tien tekens.',
-      'De pauzekaart (na elk deel). Twee vragen voor aan tafel en een voorspelling voor het volgende deel.',
+      'De pauzekaart (na elk deel). Twee vragen voor aan tafel en een intro-stelling voor het volgende deel.',
       'Een goed gesprek begint met luisteren. Laat iedereen eerst zeggen wat hij ziet, en bespreek daarna wat jullie willen doen.',
     ],
     overrideA4: [
@@ -197,7 +197,7 @@ export const UITLEG_BODY: Record<UitlegSectionId, UitlegBody> = {
   tips: {
     numbered: [
       'Kijk naar mensen. Wie wordt bij naam genoemd en wie niet?',
-      'Let op wat er onder tafel gebeurt. Wat mensen hardop zeggen en wat ze elkaar toefluisteren, kan flink verschillen.',
+      'Let op wat er achter de schermen speelt. Wat mensen hardop zeggen en wat ze elkaar toefluisteren, kan flink verschillen.',
       'Lees de pijlen als richting. Een onderzoek geeft geen antwoord. Het laat zien waar het schuurt.',
       'Er is geen goed of fout. Het spel oordeelt niet over personen. Het gaat om jullie afwegingen.',
       'Beslis samen. Laat iedereen aan het woord komen voordat jullie klikken.',

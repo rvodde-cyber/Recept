@@ -54,7 +54,7 @@ export function evenwichtObservatie(tellingen: Omit<TerugblikTellingen, 'evenwic
     return 'Het valt op dat geen van jullie keuzes in dit deel duidelijk één kant steunde.';
   }
   const lijst = opsommingKanten(aanwezig.map((k) => KANT_LABEL_IN_EVENWICHT[k]));
-  return `Het valt op dat geen kant in dit deel duidelijk voorop stond. In jullie keuzes kwamen ${lijst} voor.`;
+  return `Het valt op dat jullie niet duidelijk voor één aanpak kiezen. In jullie keuzes kwamen ${lijst} voor.`;
 }
 
 export function patroonTekst(

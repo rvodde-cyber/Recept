@@ -4,6 +4,7 @@ import {
   uitkomstEindeKnopLabel,
   uitkomstEindeTaskBarSub,
   uitkomstFilmKind,
+  uitkomstInterventieKop,
 } from './uitkomstEindeCopy';
 
 describe('uitkomstEindeCopy', () => {
@@ -31,5 +32,15 @@ describe('uitkomstEindeCopy', () => {
     expect(uitkomstEindeTaskBarSub(2, 2)).toBe(
       'Klaar met dit deel? Druk op “Einde van dit deel”.',
     );
+  });
+});
+
+describe('uitkomstInterventieKop', () => {
+  it('ronde 1 van twee: eerste resultaten', () => {
+    expect(uitkomstInterventieKop(1, 2)).toBe('De eerste resultaten van jullie interventies');
+  });
+
+  it('ronde 2 (einde deel): resultaten', () => {
+    expect(uitkomstInterventieKop(2, 2)).toBe('De resultaten van jullie interventies');
   });
 });

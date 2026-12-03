@@ -23,3 +23,11 @@ export function uitkomstFilmKind(round: 1 | 2, roundCount: 1 | 2): 'slot-r1' | '
   if (round < roundCount) return 'slot-r1';
   return 'finale';
 }
+
+/** Kop boven de interventie-uitkomsten (A1, A2, A3, A5). */
+export function uitkomstInterventieKop(round: 1 | 2, roundCount: 1 | 2): string {
+  if (isLaatsteRondeUitkomst(round, roundCount)) {
+    return 'De resultaten van jullie interventies';
+  }
+  return 'De eerste resultaten van jullie interventies';
+}

@@ -12,7 +12,8 @@ describe('openingsscène briefing', () => {
   it('(d) vaste kop en briefingteksten voor alle afleveringen', () => {
     expect(COLD_OPENING_KOP).toBe('OPENINGSSCÈNE');
     expect(SCENE_BRIEFING_BODY).toContain('vlak voordat jullie beslissen');
-    expect(SCENE_BRIEFING_BODY).toContain('onder tafel');
+    expect(SCENE_BRIEFING_BODY).toContain('wat er achter de schermen speelt');
+    expect(SCENE_BRIEFING_BODY).not.toContain('onder tafel');
     expect(SCENE_BRIEFING_FOLLOW).toContain('twee interventies');
     expect(SCENE_BRIEFING_FOLLOW).toContain('maximaal 3');
     expect(SCENE_BRIEFING_TIMER_HINT).toContain('op de knop drukken');

@@ -75,6 +75,7 @@ export function migrateGameState(raw: unknown): GameUiState | null {
     hidden: s.hidden ?? freshHidden(),
     filmKind: s.filmKind ?? null,
     gok: s.gok ?? null,
+    introEigenTekst: typeof s.introEigenTekst === 'string' ? s.introEigenTekst : '',
     gesprekskaarten: s.gesprekskaarten ?? [],
     hulpvraag: s.hulpvraag ?? null,
     hiddenBeginDeel:

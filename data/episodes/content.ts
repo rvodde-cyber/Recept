@@ -73,6 +73,8 @@ export type EpisodeTussenKaart = {
   tafelvragen: readonly string[];
   note: string;
   ctaLabel: string;
+  /** Vaste aankondiging privébericht ronde 2 (bijv. A4 na dynamische demo-slotlijn). */
+  ronde2PriveAankondiging?: string;
 };
 
 export type EpisodeContent = {
@@ -289,7 +291,10 @@ const EPISODE_1_CONTENT: EpisodeContent = {
   coldOpen: { 1: COLD_OPEN_EP1[1], 2: COLD_OPEN_EP1[2] },
   dilemma: DILEMMA_EP1_FRANS,
   slotLines: {
-    ronde1: (_res, _r) => ['SCHUUR', 'De eerste order staat. In ronde 2 valt het briefje.'],
+    ronde1: (_res, _r) => [
+      'SCHUUR',
+      'De eerste order staat. In ronde 2 komt er een briefje, en werken jullie keuzes door.',
+    ],
     finale: () => [
       ['', ''],
       ['', ''],
@@ -341,7 +346,10 @@ const EPISODE_2_CONTENT: EpisodeContent = {
   coldOpen: { 1: COLD_OPEN_EP2[1], 2: COLD_OPEN_EP2[2] },
   dilemma: DILEMMA_EP2_WIM,
   slotLines: {
-    ronde1: (_res, _r) => ['LOVEN', 'De band draait. In ronde 2 valt het briefje tussen de loonzakjes.'],
+    ronde1: (_res, _r) => [
+      'LOVEN',
+      'De band draait. In ronde 2 vind je een briefje tussen de loonzakjes, en werken jullie keuzes door.',
+    ],
     finale: () => [
       ['', ''],
       ['', ''],
@@ -446,6 +454,7 @@ const EPISODE_4_TUSSEN: EpisodeTussenKaart = {
   ],
   note: 'Neem de tijd voor deze vragen. Ronde 2 begint pas als jullie verder gaan.',
   ctaLabel: 'Door naar ronde 2',
+  ronde2PriveAankondiging: 'In ronde 2 komt er een bericht binnen in de app.',
 };
 
 const EPISODE_5_CONTENT: EpisodeContent = {

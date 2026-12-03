@@ -95,8 +95,8 @@ export function TerugblikPhase({
         </p>
       </section>
 
-      <section className="panel terugblik-panel" aria-labelledby="tb-opvalt">
-        <h3 id="tb-opvalt">Wat opvalt</h3>
+      <section className="panel terugblik-panel" aria-labelledby="tb-patroon">
+        <h3 id="tb-patroon">Patroon</h3>
         <ul className="terugblik-kaarten">
           <li className="terugblik-kaart">
             <span className="tag">Patroon</span>

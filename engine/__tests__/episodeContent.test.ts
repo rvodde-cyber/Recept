@@ -86,6 +86,30 @@ describe('EPISODE_CONTENT register', () => {
     expect(episodeMotorKind(5)).toBe('interventie');
     expect(showsSkeletLabel(5)).toBe(false);
   });
+
+  const tussenRoundStub = { pilot: null, cards: [] as string[], bud: {} };
+
+  it('tussenkaart kop na ronde 1: geen “valt het briefje”; A1/A2 vaste teaser', () => {
+    const r1 = { pilot: null, cards: ['a1-1-1'], bud: {} };
+    for (const id of [1, 2, 3, 5] as const) {
+      const lines = episodeContent(id).slotLines;
+      expect(lines).not.toBeNull();
+      const [, line] = lines!.ronde1({} as never, r1);
+      expect(line).not.toMatch(/valt het briefje/i);
+    }
+    const [, a1] = episodeContent(1).slotLines!.ronde1({} as never, tussenRoundStub);
+    expect(a1).toBe(
+      'De eerste order staat. In ronde 2 komt er een briefje, en werken jullie keuzes door.',
+    );
+    const [, a2] = episodeContent(2).slotLines!.ronde1({} as never, tussenRoundStub);
+    expect(a2).toBe(
+      'De band draait. In ronde 2 vind je een briefje tussen de loonzakjes, en werken jullie keuzes door.',
+    );
+    const [, a3] = episodeContent(3).slotLines!.ronde1({} as never, tussenRoundStub);
+    expect(a3).toContain('sms');
+    const [, a5] = episodeContent(5).slotLines!.ronde1({} as never, tussenRoundStub);
+    expect(a5).toContain('lens');
+  });
 });
 
 describe('episode 1 content (stap 2)', () => {

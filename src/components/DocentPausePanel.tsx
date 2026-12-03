@@ -25,7 +25,7 @@ const PHASES: { id: Phase; label: string }[] = [
   { id: 'uitkomst', label: 'Uitkomst' },
   { id: 'tussen', label: 'Tussen' },
   { id: 'terugblik', label: 'Terugblik' },
-  { id: 'voorspel', label: 'Voorspel' },
+  { id: 'voorspel', label: 'Intro (pauzekaart)' },
   { id: 'opvolging', label: 'Opvolging' },
   { id: 'pauze', label: 'Pauze' },
   { id: 'hulpvraag', label: 'Hulpvraag' },
@@ -165,6 +165,12 @@ export function DocentPausePanel({ state, dispatch }: Props) {
             </tbody>
           </table>
         </div>
+      ) : null}
+      {state.gok || state.introEigenTekst.trim() ? (
+        <p className="note">
+          <strong>Intro-antwoord</strong> — {state.gok ? `keuze ${state.gok}` : 'geen keuze'}
+          {state.introEigenTekst.trim() ? ` · eigen tekst: ${state.introEigenTekst.trim()}` : ''}
+        </p>
       ) : null}
       {state.hulpvraag?.getoond ? (
         <p className="note">

@@ -17,6 +17,7 @@ import {
   uitkomstEindeKnopLabel,
   uitkomstEindeTaskBarSub,
   uitkomstFilmKind,
+  uitkomstInterventieKop,
 } from '../../lib/uitkomstEindeCopy';
 import type { GameAction } from '../../game/gameReducer';
 import type { GameUiState } from '../../game/uiTypes';
@@ -29,6 +30,7 @@ export function UitkomstPhase({ state, dispatch }: { state: GameUiState; dispatc
   const eindeLabel = uitkomstEindeKnopLabel(state.round, content.roundCount);
   const eindeSub = uitkomstEindeTaskBarSub(state.round, content.roundCount);
   const filmKind = uitkomstFilmKind(state.round, content.roundCount);
+  const interventieKop = uitkomstInterventieKop(state.round, content.roundCount);
 
   if (usesInterventieMotor(state.episode)) {
     const D = roundDefFor(state);
@@ -56,7 +58,7 @@ export function UitkomstPhase({ state, dispatch }: { state: GameUiState; dispatc
         </div>
         <section className="panel">
           <div className="ph">
-            <h2>WAT ER GEBEURDE</h2>
+            <h2>{interventieKop}</h2>
           </div>
           {res.sel.map((c) => {
             const i = INTERVENTIE_BY_ID[c.id];

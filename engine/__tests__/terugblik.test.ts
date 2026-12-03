@@ -107,6 +107,8 @@ describe('terugblik regels', () => {
     }
     const all = evenwichtObservatie({ mens: 1, regels: 1, resultaat: 1 });
     expect(all).toMatch(/de menselijke kant, regels en het bedrijfsresultaat/);
+    expect(all).toContain('niet duidelijk voor één aanpak kiezen');
+    expect(all).not.toMatch(/geen kant in dit deel/i);
   });
 
   it('patroon evenwicht gebruikt vaste vraag', () => {

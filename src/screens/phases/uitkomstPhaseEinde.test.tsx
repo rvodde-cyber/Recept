@@ -47,6 +47,28 @@ describe('UitkomstPhase — einde-knop', () => {
     document.body.innerHTML = '';
   });
 
+  it.each([1, 2, 3, 5] as const)('interventie A%s ronde 1: kop eerste resultaten', (ep) => {
+    const state = freshEpisode(ep);
+    state.phase = 'uitkomst';
+    state.round = 1;
+    state.results[1] = stubResult();
+    const r = renderUi(<UitkomstPhase state={state} dispatch={() => {}} />);
+    root = r.root;
+    expect(r.container.textContent).toContain('De eerste resultaten van jullie interventies');
+    expect(r.container.textContent).not.toContain('WAT ER GEBEURDE');
+  });
+
+  it.each([1, 2, 3, 5] as const)('interventie A%s ronde 2: kop resultaten deel', (ep) => {
+    const state = freshEpisode(ep);
+    state.phase = 'uitkomst';
+    state.round = 2;
+    state.results[2] = stubResult();
+    const r = renderUi(<UitkomstPhase state={state} dispatch={() => {}} />);
+    root = r.root;
+    expect(r.container.textContent).toContain('De resultaten van jullie interventies');
+    expect(r.container.textContent).not.toContain('WAT ER GEBEURDE');
+  });
+
   it('interventie ronde 1 toont Einde van ronde 1', () => {
     const state = freshEpisode(1);
     state.phase = 'uitkomst';

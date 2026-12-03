@@ -7,6 +7,7 @@ import { WAARDEN } from '@data/schemas/gesprekskaart.schema';
 import { computeTerugblikDeel } from './terugblik/regels';
 import { TERUGBLIK_EXPORT_VERSION } from './terugblik/config';
 import type { TerugblikDeelResult } from './terugblik/types';
+import { introVraagTekst, resolveIntroKeuzeLabel } from './introAntwoord';
 
 export type TeamExportRound = {
   round: number;
@@ -45,6 +46,14 @@ export type TeamExport = {
   dilemma: GameUiState['dilemma'] | (GameUiState['dilemma'] & { titel?: string });
   hidden: GameUiState['hidden'];
   gok: GameUiState['gok'];
+  teamAntwoorden?: {
+    intro?: {
+      keuzeId: string | null;
+      keuzeLabel: string | null;
+      eigenTekst: string;
+      vraag: string | null;
+    };
+  };
   gesprekskaarten: GesprekskaartExportEntry[];
   hulpvraag?: { id: string; getoond: boolean };
   terugblik?: { version: number; delen: TerugblikDeelResult[] };
@@ -95,6 +104,19 @@ export function buildTeamExport(state: GameUiState): TeamExport {
   }
 
   const terugblikDeel = computeTerugblikDeel(state);
+  const introKeuzeLabel = resolveIntroKeuzeLabel(state);
+  const introEigen = state.introEigenTekst.trim();
+  const teamAntwoorden =
+    state.gok || introEigen
+      ? {
+          intro: {
+            keuzeId: state.gok,
+            keuzeLabel: introKeuzeLabel,
+            eigenTekst: state.introEigenTekst.trim(),
+            vraag: introVraagTekst(state.episode),
+          },
+        }
+      : undefined;
 
   return {
     exportVersion: TEAM_EXPORT_GESPREK_VERSION,
@@ -113,6 +135,7 @@ export function buildTeamExport(state: GameUiState): TeamExport {
       : state.dilemma,
     hidden: state.hidden,
     gok: state.gok,
+    ...(teamAntwoorden ? { teamAntwoorden } : {}),
     gesprekskaarten: state.gesprekskaarten,
     ...(state.hulpvraag?.getoond ? { hulpvraag: state.hulpvraag } : {}),
     terugblik: {

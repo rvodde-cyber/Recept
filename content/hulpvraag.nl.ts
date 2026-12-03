@@ -48,7 +48,7 @@ const ITEMS: Record<EpisodeId, HulpvraagItem> = {
     niveau: 'meso',
     opdracht: 'Ontwerp een wervingscampagne voor de eerste vaste medewerkers.',
     kennis:
-      'Wat zegt onderzoek over realistische voorbeelden van het werk (job previews) en over de voorspellende waarde van selectiemethoden?',
+      'Wat zegt onderzoek over realistische voorbeelden van het werk (job previews) en over de validiteit van selectiemethoden?',
     vakmanschap:
       "Wervingsplan van 2 à 3 pagina's met doelgroep, kanalen, selectiecriteria en procedure, plus een vacaturetekst, plus een korte reactie aan Harrie op zijn plan om eerst de neef en de jongens van de overkant te nemen, met argumenten.",
     afwegingStap: 'Zien',

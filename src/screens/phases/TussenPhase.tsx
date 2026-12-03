@@ -2,6 +2,7 @@ import { compute } from '@engine/compute';
 import { episodeContent } from '@data/episodes/content';
 import { outcomeHeadline } from '../../game/headline';
 import { engineContext } from '../../game/budgetUi';
+import { tussenKaartTeasers } from '../../game/tussenKaartCopy';
 import type { GameAction } from '../../game/gameReducer';
 import type { GameUiState } from '../../game/uiTypes';
 
@@ -14,11 +15,7 @@ export function TussenPhase({ state, dispatch }: { state: GameUiState; dispatch:
 
   const ctx = engineContext(state);
   const base = compute(1, [], 1, ctx);
-  let headline = '';
-  if (content.slotLines) {
-    const [, line] = content.slotLines.ronde1(res, state.rounds[1]);
-    headline = line;
-  }
+  const teasers = tussenKaartTeasers(state.episode, res, state.rounds[1]);
 
   return (
     <div className="wrap" style={{ paddingTop: 24 }}>
@@ -27,7 +24,11 @@ export function TussenPhase({ state, dispatch }: { state: GameUiState; dispatch:
           <h2>{tussen.title}</h2>
           <span className="live">PAUZE</span>
         </div>
-        {headline ? <p className="big">{headline}</p> : null}
+        {teasers.map((line) => (
+          <p className="big" key={line}>
+            {line}
+          </p>
+        ))}
         {content.usesDemoBudget ? <p className="note">{outcomeHeadline(res, base)}</p> : null}
       </section>
       {tussen.tafelvragen.map((q) => (

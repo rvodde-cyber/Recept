@@ -15,6 +15,7 @@ import { buildTeamExport } from '../../src/game/teamExport';
 import { migrateGameState } from '../../src/game/migrateState';
 import { loadHulpvraagTonen, saveHulpvraagTonen } from '../../src/lib/onderwijsSettings';
 import { eindeAfleveringNaPauzekaart } from '../../src/game/hulpvraagFlow';
+import { saveNabesprekingActief } from '../../src/lib/nabesprekingSettings';
 import { hulpvraagBeeldUrl, hulpvraagBeeldUrlWithRegistry } from '../../src/game/hulpvraagBeeld';
 
 const EPS = [1, 2, 3, 4, 5] as const;
@@ -47,14 +48,29 @@ describe.sequential('hulpvraag — schakelaar en flow', () => {
   afterEach(() => {
     try {
       localStorage.removeItem('recept-onderwijs-hulpvraag');
+      localStorage.removeItem('recept-nabespreking-actief');
     } catch {
       /* ignore */
     }
   });
 
-  it('(a) schakelaar uit: geen hulpvraag-fase', () => {
+  it('(a) schakelaar uit: geen hulpvraag-fase, standaard ook geen nabespreking', () => {
     saveHulpvraagTonen(false);
+    saveNabesprekingActief(false);
     expect(loadHulpvraagTonen()).toBe(false);
+    let phase: string | null = null;
+    let type: string | null = null;
+    eindeAfleveringNaPauzekaart((a) => {
+      type = a.type;
+      if (a.type === 'SET_PHASE') phase = a.phase;
+    });
+    expect(type).toBe('EXIT_TO_HOME');
+    expect(phase).toBeNull();
+  });
+
+  it('(a2) schakelaar uit + nabespreking aan: naar nabespreking', () => {
+    saveHulpvraagTonen(false);
+    saveNabesprekingActief(true);
     let phase: string | null = null;
     eindeAfleveringNaPauzekaart((a) => {
       if (a.type === 'SET_PHASE') phase = a.phase;

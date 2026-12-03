@@ -16,6 +16,7 @@
 | 12 | Terugblik over apparaten | Alleen localStorage; geen sync tussen toestellen. | bewuste keuze nov 2026 |
 | 13 | Bundle size / code-split | `index-*.js` ~529 KB na build; LCP land ~1,5 s op trage 4G haalt norm, maar margin voor fonts + beelden op 3G. Zie `docs/METING-4G.md`. | meting dec 2026 |
 | 14 | Opvolging gevolgen ep 4/5 | Keuze A3 wordt opgeslagen; `data/opvolging.ts` heeft nog TODO voor scenario-filters — niet zichtbaar voor spelers. | data later |
+| 15 | Nabespreking | Waarom staat deze pagina er? Wat willen we dat de deelnemers doen? Hoe moeten ze dat doen en welke feedback krijgen ze? | standaard verborgen (`?nabespreking=aan`) |
 
 ## Orakeltoon, te beoordelen door Richard
 
