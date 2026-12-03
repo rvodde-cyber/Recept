@@ -2,12 +2,22 @@ import { compute } from '@engine/compute';
 import { episodeContent } from '@data/episodes/content';
 import { usesInterventieMotor } from '@data/episodes/motor';
 import { INTERVENTIE_BY_ID } from '@data/interventies/all';
+import { uitkomstKopVoor } from '@data/interventies/uitkomstKoppen';
+import { episodeMeta } from '@data/episodes/meta';
 import { TaskBar } from '../../components/TaskBar';
 import { ConceptDocentBanner } from '../../components/ConceptDocentBanner';
+import { PeriodThemeScope } from '../../components/PeriodThemeScope';
+import { InstrumentPanelHead } from '../../components/instrument/InstrumentPanelHead';
+import { TijdperkInstrument } from '../../components/instrument/TijdperkInstrument';
 import { engineContext } from '../../game/budgetUi';
 import { outcomeHeadline } from '../../game/headline';
 import { roundDefFor } from '../../game/roundSource';
 import { eur } from '../../lib/format';
+import {
+  uitkomstEindeKnopLabel,
+  uitkomstEindeTaskBarSub,
+  uitkomstFilmKind,
+} from '../../lib/uitkomstEindeCopy';
 import type { GameAction } from '../../game/gameReducer';
 import type { GameUiState } from '../../game/uiTypes';
 
@@ -16,19 +26,34 @@ export function UitkomstPhase({ state, dispatch }: { state: GameUiState; dispatc
   if (!res) return null;
 
   const content = episodeContent(state.episode);
+  const eindeLabel = uitkomstEindeKnopLabel(state.round, content.roundCount);
+  const eindeSub = uitkomstEindeTaskBarSub(state.round, content.roundCount);
+  const filmKind = uitkomstFilmKind(state.round, content.roundCount);
 
   if (usesInterventieMotor(state.episode)) {
     const D = roundDefFor(state);
-    const filmKind = state.round === 2 && content.roundCount === 2 ? 'finale' : 'slot-r1';
+    const meta = episodeMeta(state.episode);
     return (
       <>
         <ConceptDocentBanner />
         <TaskBar
           step={4}
           title="UITKOMST"
-          lead="Jullie keuzes werken door op de vloer en in het kasboek. Lees wat er gebeurde."
-          sub='Druk op “Einde van dit deel” voor de slotscène.'
+          lead="Jullie keuzes werken door op de vloer en in het kasboek. Lees de meters en wat er gebeurde."
+          sub={eindeSub}
         />
+        <div className="uitkomst-instrument-wrap">
+          <PeriodThemeScope periodKey={meta.periodKey} hideMeta>
+            <section className="panel period-panel instrument-panel instrument-panel--uitkomst">
+              <InstrumentPanelHead periodKey={meta.periodKey} badge="UITKOMST" />
+              <TijdperkInstrument state={state} stand="ronde" />
+            </section>
+          </PeriodThemeScope>
+          <div className="q uitkomst-instrument-vraag">
+            <span className="tag">VRAAG</span>
+            <p>{D.q3}</p>
+          </div>
+        </div>
         <section className="panel">
           <div className="ph">
             <h2>WAT ER GEBEURDE</h2>
@@ -37,31 +62,17 @@ export function UitkomstPhase({ state, dispatch }: { state: GameUiState; dispatc
             const i = INTERVENTIE_BY_ID[c.id];
             return (
               <p key={c.id} className="body">
-                <strong>{i?.naam ?? c.t}.</strong> {i?.uitkomsttekst ?? c.d}
+                <strong>{uitkomstKopVoor(c.id, i?.naam ?? c.t)}</strong> {i?.uitkomsttekst ?? c.d}
               </p>
             );
           })}
         </section>
-        <section className="panel">
-          <div className="ph">
-            <h2>METERS</h2>
-          </div>
-          <p className="note">
-            Productiviteit {Math.round(res.P0)} · Betrokkenheid {Math.round(res.B)} · Verzuim{' '}
-            {(Math.round(res.verz * 10) / 10).toString().replace('.', ',')}% · Verloop{' '}
-            {(Math.round(res.verl * 10) / 10).toString().replace('.', ',')}%
-          </p>
-        </section>
-        <div className="q">
-          <span className="tag">VRAAG</span>
-          <p>{D.q3}</p>
-        </div>
         <button
           type="button"
           className="btn gold big"
           onClick={() => dispatch({ type: 'PLAY_FILM', kind: filmKind })}
         >
-          Einde van dit deel
+          {eindeLabel}
         </button>
         <button type="button" className="btn ghost" onClick={() => dispatch({ type: 'TRY_AGAIN' })}>
           Ander besluit proberen
@@ -72,7 +83,6 @@ export function UitkomstPhase({ state, dispatch }: { state: GameUiState; dispatc
 
   if (!content.usesDemoBudget) {
     const D = roundDefFor(state);
-    const filmKind = state.round === 2 && content.roundCount === 2 ? 'finale' : 'slot-r1';
     return (
       <>
         <ConceptDocentBanner />
@@ -80,7 +90,7 @@ export function UitkomstPhase({ state, dispatch }: { state: GameUiState; dispatc
           step={4}
           title="UITKOMST (CONCEPT)"
           lead="Deze houtskoolschets rekent nog niet met de volledige spelmotor. Jullie keuzes zijn wel vastgelegd voor docent en nabespreking."
-          sub='Druk op “Einde van dit deel” voor de slotscène.'
+          sub={eindeSub}
         />
         <section className="panel">
           <p className="body">
@@ -96,7 +106,7 @@ export function UitkomstPhase({ state, dispatch }: { state: GameUiState; dispatc
           className="btn gold big"
           onClick={() => dispatch({ type: 'PLAY_FILM', kind: filmKind })}
         >
-          Einde van dit deel
+          {eindeLabel}
         </button>
         <button type="button" className="btn ghost" onClick={() => dispatch({ type: 'TRY_AGAIN' })}>
           Ander besluit proberen
@@ -166,7 +176,7 @@ export function UitkomstPhase({ state, dispatch }: { state: GameUiState; dispatc
         step={4}
         title="UITKOMST"
         lead="TEMPO heeft jullie besluit doorgerekend. Lees van boven naar beneden: wat er gebeurde, wat het kost en hoe dat komt."
-        sub='Klaar? Druk op “Einde van dit deel”.'
+        sub={eindeSub}
       />
       <section className="panel">
         <div className="ph">
@@ -218,14 +228,9 @@ export function UitkomstPhase({ state, dispatch }: { state: GameUiState; dispatc
       <button
         type="button"
         className="btn gold big"
-        onClick={() =>
-          dispatch({
-            type: 'PLAY_FILM',
-            kind: state.round === 1 ? 'slot-r1' : 'finale',
-          })
-        }
+        onClick={() => dispatch({ type: 'PLAY_FILM', kind: filmKind })}
       >
-        Einde van dit deel
+        {eindeLabel}
       </button>
       <button type="button" className="btn ghost" onClick={() => dispatch({ type: 'TRY_AGAIN' })}>
         Ander besluit proberen
