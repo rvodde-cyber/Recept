@@ -68,9 +68,9 @@ export async function captureRodeDraadScreens(chromium) {
   const shotDir = join(ROOT, 'docs', 'screens', 'mobiel');
   mkdirSync(shotDir, { recursive: true });
 
-  for (const [label, eps] of [
-    ['3-delen', [1, 3, 5]],
-    ['5-delen', [1, 2, 3, 4, 5]],
+  for (const [file, eps] of [
+    ['14-rode-draad-3-360', [1, 3, 5]],
+    ['15-rode-draad-5-360', [1, 2, 3, 4, 5]],
   ]) {
     const browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({
@@ -86,11 +86,12 @@ export async function captureRodeDraadScreens(chromium) {
       },
       { entries: terugblikEntries(eps), save: minimalSave() },
     );
-    await page.goto(BASE, { waitUntil: 'networkidle' });
-    const resume = page.getByRole('button', { name: /hervat|verder spelen|doorgaan met/i });
-    if (await resume.first().isVisible().catch(() => false)) await resume.first().click();
+    const url = BASE.includes('?') ? `${BASE}&docent=1` : `${BASE}?docent=1`;
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    const resume = page.getByRole('button', { name: /doorgaan waar je was/i });
+    if (await resume.isVisible().catch(() => false)) await resume.click();
     await page.waitForSelector('.rodedraad', { timeout: 25_000 });
-    await page.screenshot({ path: join(shotDir, `13-rodedraad-${label}-360.png`), fullPage: true });
+    await page.screenshot({ path: join(shotDir, `${file}.png`), fullPage: true });
     await context.close();
     await browser.close();
   }
