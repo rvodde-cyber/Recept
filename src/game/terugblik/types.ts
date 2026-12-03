@@ -15,4 +15,8 @@ export type TerugblikDeelResult = {
   waarden: string[];
 };
 
-export type TerugblikExportEntry = TerugblikDeelResult & { exportVersion: number };
+export type TerugblikExportEntry = TerugblikDeelResult & {
+  exportVersion: number;
+  /** Keuzen in gewone taal (Rode draad); ontbreekt in oudere saves. */
+  keuzeRegels?: string[];
+};

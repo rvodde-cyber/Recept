@@ -113,7 +113,7 @@ export function VoorspelPhase({ state, dispatch }: { state: GameUiState; dispatc
         type="button"
         className="btn gold big"
         disabled={!kanVerder}
-        onClick={() => eindeAfleveringNaPauzekaart(dispatch)}
+        onClick={() => eindeAfleveringNaPauzekaart(dispatch, state.episode)}
       >
         Verder
       </button>
@@ -168,7 +168,7 @@ export function VoorspelPhase({ state, dispatch }: { state: GameUiState; dispatc
         type="button"
         className="btn gold big"
         disabled={!kanVerder}
-        onClick={() => eindeAfleveringNaPauzekaart(dispatch)}
+        onClick={() => eindeAfleveringNaPauzekaart(dispatch, state.episode)}
       >
         Verder
       </button>

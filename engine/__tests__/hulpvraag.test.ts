@@ -63,7 +63,7 @@ describe.sequential('hulpvraag — schakelaar en flow', () => {
     eindeAfleveringNaPauzekaart((a) => {
       type = a.type;
       if (a.type === 'SET_PHASE') phase = a.phase;
-    });
+    }, 1);
     expect(type).toBe('EXIT_TO_HOME');
     expect(phase).toBeNull();
   });
@@ -74,7 +74,7 @@ describe.sequential('hulpvraag — schakelaar en flow', () => {
     let phase: string | null = null;
     eindeAfleveringNaPauzekaart((a) => {
       if (a.type === 'SET_PHASE') phase = a.phase;
-    });
+    }, 4);
     expect(phase).toBe('nabespreking');
   });
 
@@ -84,7 +84,7 @@ describe.sequential('hulpvraag — schakelaar en flow', () => {
     let phase: string | null = null;
     eindeAfleveringNaPauzekaart((a) => {
       if (a.type === 'SET_PHASE') phase = a.phase;
-    });
+    }, ep);
     expect(phase).toBe('hulpvraag');
     expect(hulpvraagVoor(ep).id).toMatch(/^hulpvraag-a/);
   });

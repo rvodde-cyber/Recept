@@ -9,6 +9,12 @@ import { TERUGBLIK_EXPORT_VERSION } from './terugblik/config';
 import type { TerugblikDeelResult } from './terugblik/types';
 import { introVraagTekst, resolveIntroKeuzeLabel } from './introAntwoord';
 import { normalizeTussenAntwoorden, tussenTafelVragen } from './tussenTafelAntwoord';
+import {
+  RODE_DRAAD_VRAGEN,
+  heeftRodeDraadAntwoord,
+  normalizeRodeDraadAntwoorden,
+} from './rodeDraadAntwoord';
+import { loadTerugblikGeschiedenis } from './terugblik/opslag';
 
 export type TeamExportRound = {
   round: number;
@@ -58,6 +64,12 @@ export type TeamExport = {
       round: 1;
       vragen: string[];
       antwoorden: string[];
+    };
+    rodedraad?: {
+      vragen: string[];
+      antwoorden: string[];
+      /** Delen met terugblik op dit apparaat (nummers 1–5). */
+      gespeeldeDelen: number[];
     };
   };
   gesprekskaarten: GesprekskaartExportEntry[];
@@ -128,6 +140,14 @@ export function buildTeamExport(state: GameUiState): TeamExport {
       round: 1,
       vragen: [...tussenVragen],
       antwoorden: tussenAntwoorden.map((a) => a.trim()),
+    };
+  }
+  const rodeDraadAntwoorden = normalizeRodeDraadAntwoorden(state.rodeDraadAntwoorden);
+  if (state.episode === 5 && (state.phase === 'rodedraad' || heeftRodeDraadAntwoord(rodeDraadAntwoorden))) {
+    teamAntwoorden.rodedraad = {
+      vragen: [...RODE_DRAAD_VRAGEN],
+      antwoorden: rodeDraadAntwoorden.map((a) => a.trim()),
+      gespeeldeDelen: loadTerugblikGeschiedenis().map((d) => d.episode),
     };
   }
   const teamAntwoordenOut = Object.keys(teamAntwoorden).length ? teamAntwoorden : undefined;

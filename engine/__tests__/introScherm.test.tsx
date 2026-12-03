@@ -44,7 +44,7 @@ describe('nabespreking-flow', () => {
     let type: string | null = null;
     eindeAfleveringNaPauzekaart((a) => {
       type = a.type;
-    });
+    }, 2);
     expect(type).toBe('EXIT_TO_HOME');
   });
 
@@ -54,7 +54,27 @@ describe('nabespreking-flow', () => {
     let phase: string | null = null;
     eindeAfleveringNaPauzekaart((a) => {
       if (a.type === 'SET_PHASE') phase = a.phase;
-    });
+    }, 3);
     expect(phase).toBe('nabespreking');
+  });
+
+  it('A5 zonder nabespreking: naar rodedraad', () => {
+    saveHulpvraagTonen(false);
+    saveNabesprekingActief(false);
+    let phase: string | null = null;
+    eindeAfleveringNaPauzekaart((a) => {
+      if (a.type === 'SET_PHASE') phase = a.phase;
+    }, 5);
+    expect(phase).toBe('rodedraad');
+  });
+
+  it('A5 met nabespreking aan: nog steeds rodedraad (geen per-deel-nabespreking)', () => {
+    saveHulpvraagTonen(false);
+    saveNabesprekingActief(true);
+    let phase: string | null = null;
+    eindeAfleveringNaPauzekaart((a) => {
+      if (a.type === 'SET_PHASE') phase = a.phase;
+    }, 5);
+    expect(phase).toBe('rodedraad');
   });
 });

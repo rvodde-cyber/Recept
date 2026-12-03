@@ -22,7 +22,8 @@ export type Phase =
   | 'pauze'
   | 'hulpvraag'
   | 'terugblik'
-  | 'nabespreking';
+  | 'nabespreking'
+  | 'rodedraad';
 
 export type FilmKind = 'trailer-r1' | 'trailer-r2' | 'slot-r1' | 'finale';
 
@@ -106,6 +107,8 @@ export interface GameUiState {
   gesprekskaarten: GesprekskaartExportEntry[];
   /** Onderwijs-hulpvraag na pauzekaart */
   hulpvraag: { id: string; getoond: boolean } | null;
+  /** Antwoorden scherm Rode draad (na deel 5) */
+  rodeDraadAntwoorden: string[];
 }
 
 export type BerichtFaseKey = `${1 | 2}-onderzoek` | `${1 | 2}-besluit`;

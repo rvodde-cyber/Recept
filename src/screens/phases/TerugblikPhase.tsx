@@ -1,6 +1,5 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import { episodeContent } from '@data/episodes/content';
-import { INTERVENTIE_BY_ID } from '@data/interventies/all';
 import { episodeMeta } from '@data/episodes/meta';
 import { useDocentMode } from '../../hooks/useDocentMode';
 import type { GameAction } from '../../game/gameReducer';
@@ -9,11 +8,9 @@ import { focusScreenHeading } from '../../lib/focusScreenHeading';
 import { usePrefersReducedMotion } from '../../lib/prefersReducedMotion';
 import { loadTerugblikZichtbaarVoorTeams } from '../../lib/terugblikSettings';
 import { DocentTerugblikBlock } from '../../components/DocentTerugblikBlock';
-import { usesInterventieMotor } from '@data/episodes/motor';
-import { interventieKeuzeIndex, interventieKeuzeLabel } from '../../lib/interventieKeuzeLabel';
-import { roundDefFor } from '../../game/roundSource';
 import { computeTerugblikDeel } from '../../game/terugblik/regels';
 import { bewaarTerugblikDeel } from '../../game/terugblik/opslag';
+import { buildKeuzeRegels, kaartNaam } from '../../game/terugblik/keuzeWoorden';
 import {
   EERLIJKHEID_UITLEG,
   HOE_KOMEN_WE_HIEROP,
@@ -23,22 +20,6 @@ import {
   richtingInWoorden,
   waardenObservatie,
 } from '../../game/terugblik/teksten';
-
-function kaartNaam(state: GameUiState, round: 1 | 2, id: string): string {
-  const D = roundDefFor({ ...state, round });
-  if (state.episode === 4) {
-    const c = D.cards.find((x) => x.id === id);
-    return c?.t ?? id;
-  }
-  const naam = INTERVENTIE_BY_ID[id]?.naam ?? id;
-  if (usesInterventieMotor(state.episode)) {
-    const idx = interventieKeuzeIndex(round, id, D.cards.map((c) => c.id));
-    if (idx >= 0) {
-      return `${interventieKeuzeLabel(round, idx)} — ${naam}`;
-    }
-  }
-  return naam;
-}
 
 export function TerugblikPhase({
   state,
@@ -64,8 +45,8 @@ export function TerugblikPhase({
 
   useEffect(() => {
     focusScreenHeading();
-    bewaarTerugblikDeel(result);
-  }, [state.episode, result]);
+    bewaarTerugblikDeel(result, buildKeuzeRegels(state));
+  }, [state.episode, result, state]);
 
   const fadeClass = reduced ? '' : ' terugblik-fade';
 

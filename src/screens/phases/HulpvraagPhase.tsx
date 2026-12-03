@@ -84,7 +84,7 @@ export function HulpvraagPhase({ state, dispatch }: { state: GameUiState; dispat
               <HulpvraagOpdrachtbalk item={item} playerName={state.playerName} />
               <div className="filmbtns">
                 {nabesprekingActief ? (
-                  <button type="button" className="btn gold big" onClick={() => eindeNaHulpvraag(dispatch)}>
+                  <button type="button" className="btn gold big" onClick={() => eindeNaHulpvraag(dispatch, state.episode)}>
                     Naar de nabespreking
                   </button>
                 ) : (

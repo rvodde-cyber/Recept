@@ -81,6 +81,9 @@ export function migrateGameState(raw: unknown): GameUiState | null {
       : [],
     gesprekskaarten: s.gesprekskaarten ?? [],
     hulpvraag: s.hulpvraag ?? null,
+    rodeDraadAntwoorden: Array.isArray(s.rodeDraadAntwoorden)
+      ? s.rodeDraadAntwoorden.map((x) => (typeof x === 'string' ? x : ''))
+      : [],
     hiddenBeginDeel:
       s.hiddenBeginDeel != null &&
       typeof s.hiddenBeginDeel === 'object' &&

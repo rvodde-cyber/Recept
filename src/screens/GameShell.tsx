@@ -44,6 +44,7 @@ import { GesprekskaartPhase } from './phases/GesprekskaartPhase';
 import { VoorspelPhase } from './phases/VoorspelPhase';
 import { HulpvraagPhase } from './phases/HulpvraagPhase';
 import { TerugblikPhase } from './phases/TerugblikPhase';
+import { RodeDraadPhase } from './phases/RodeDraadPhase';
 
 function Ticker({ state }: { state: GameUiState }) {
   const roundDef = roundDefFor(state);
@@ -173,6 +174,14 @@ export function GameShell({
       <>
         <ConceptDocentBanner />
         <NabesprekingPhase state={state} dispatch={dispatch} />
+        <MessageToastHost />
+      </>
+    );
+  }
+  if (phase === 'rodedraad') {
+    return (
+      <>
+        <RodeDraadPhase state={state} dispatch={dispatch} />
         <MessageToastHost />
       </>
     );

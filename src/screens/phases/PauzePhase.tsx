@@ -33,7 +33,7 @@ export function PauzePhase({ state, dispatch }: { state: GameUiState; dispatch: 
             Conceptinterventies gespeeld: {state.conceptLog.join(', ')}
           </p>
         ) : null}
-        <button type="button" className="btn ghost" onClick={() => eindeAfleveringNaPauzekaart(dispatch)}>
+        <button type="button" className="btn ghost" onClick={() => eindeAfleveringNaPauzekaart(dispatch, state.episode)}>
           Verder
         </button>
         <button type="button" className="btn gold big" onClick={() => dispatch({ type: 'EXIT_TO_HOME' })}>

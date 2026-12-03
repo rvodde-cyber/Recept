@@ -1544,6 +1544,16 @@ select:focus-visible {
 .tussen-tafelvraag .lab {
   margin-top: 12px;
 }
+.rodedraad-deel .rodedraad-keuzes {
+  margin: 0 0 1em;
+  padding-left: 1.1em;
+}
+.rodedraad-deel .rodedraad-patroon {
+  margin: 0;
+}
+.rodedraad-vraag .lab {
+  margin-top: 12px;
+}
 .argument-teller {
   margin-top: 4px;
 }

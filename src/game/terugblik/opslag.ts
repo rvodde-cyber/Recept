@@ -21,9 +21,11 @@ export function loadTerugblikGeschiedenis(): TerugblikExportEntry[] {
   }
 }
 
-export function bewaarTerugblikDeel(result: TerugblikDeelResult): void {
+export function bewaarTerugblikDeel(result: TerugblikDeelResult, keuzeRegels?: string[]): void {
   const bestaand = loadTerugblikGeschiedenis().filter((e) => e.episode !== result.episode);
-  const next = [...bestaand, toExportEntry(result)].sort((a, b) => a.episode - b.episode);
+  const entry = toExportEntry(result);
+  if (keuzeRegels?.length) entry.keuzeRegels = keuzeRegels;
+  const next = [...bestaand, entry].sort((a, b) => a.episode - b.episode);
   try {
     localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
   } catch {

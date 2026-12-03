@@ -125,5 +125,6 @@ export function freshEpisode(episode: EpisodeId): GameUiState {
     tussenTafelAntwoorden: [],
     gesprekskaarten: [],
     hulpvraag: null,
+    rodeDraadAntwoorden: [],
   };
 }
