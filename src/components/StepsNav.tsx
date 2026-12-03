@@ -46,8 +46,15 @@ export function StepsNav({ phase, episode, round, dilemmaDone }: Props) {
 
   if (!current) return null;
 
+  const currentIndex = stappen.findIndex((s) => s.id === current);
+  const currentStap = stappen[currentIndex];
+
   return (
-    <ol className="steps steps--stappen">
+  <nav className="steps-nav" aria-label="Spelstappen">
+    <p className="steps-compact-summary" aria-live="polite">
+      Stap {currentIndex + 1} van {stappen.length}: {currentStap?.label ?? ''}
+    </p>
+    <ol className="steps steps--stappen steps--scroll">
       {stappen.map((stap, i) => {
         const isNow = stap.id === current;
         const isDone = doneBefore(current, stap.id, order);
@@ -62,5 +69,6 @@ export function StepsNav({ phase, episode, round, dilemmaDone }: Props) {
         );
       })}
     </ol>
+  </nav>
   );
 }

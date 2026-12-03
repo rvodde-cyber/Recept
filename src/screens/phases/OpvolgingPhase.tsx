@@ -27,9 +27,7 @@ export function OpvolgingPhase({ state, dispatch }: { state: GameUiState; dispat
             </button>
           ))}
         </div>
-        {state.opvolging ? (
-          <p className="note">Opgeslagen: {state.opvolging}. Gevolgen in aflevering 4 en 5: TODO in data.</p>
-        ) : null}
+        {state.opvolging ? <p className="note">Jullie keuze is vastgelegd.</p> : null}
         <HelpLinks onHowto={openHowto} onGloss={openGloss} />
       </div>
     </div>

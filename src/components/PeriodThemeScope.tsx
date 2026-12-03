@@ -5,10 +5,11 @@ type Props = {
   periodKey: PeriodKey;
   children: ReactNode;
   className?: string;
+  hideMeta?: boolean;
 };
 
 /** Past dashboardkleuren en widget-label per tijdperk toe. */
-export function PeriodThemeScope({ periodKey, children, className }: Props) {
+export function PeriodThemeScope({ periodKey, children, className, hideMeta }: Props) {
   const t = PERIOD_THEMES[periodKey];
   return (
     <div
@@ -20,6 +21,8 @@ export function PeriodThemeScope({ periodKey, children, className }: Props) {
           '--period-accent': t.colors.accent,
           '--period-text': t.colors.text,
           '--period-muted': t.colors.muted,
+          '--period-success': t.colors.success,
+          '--period-danger': t.colors.danger,
           '--period-ui-font': t.fonts.ui,
           '--period-data-font': t.fonts.data,
           '--font-display': t.fonts.display,
@@ -29,10 +32,14 @@ export function PeriodThemeScope({ periodKey, children, className }: Props) {
         } as React.CSSProperties
       }
     >
-      <p className="period-label">{t.dashboardLabel}</p>
-      <p className="period-widgets" aria-hidden="true">
-        {t.widgets.join(' · ')}
-      </p>
+      {hideMeta ? null : (
+        <>
+          <p className="period-label">{t.dashboardLabel}</p>
+          <p className="period-widgets" aria-hidden="true">
+            {t.widgets.join(' · ')}
+          </p>
+        </>
+      )}
       {children}
     </div>
   );

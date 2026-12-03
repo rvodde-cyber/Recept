@@ -13,11 +13,11 @@ const TEKST_SNAPSHOT = {
   slotvraag: STANDAARD_SLOTVRAAG,
   labels: {
     slot: 'Slotvraag:',
-    onzeZin: 'Onze zin',
+    onzeZin: 'Onze keuze',
     waardenPrefix: 'Waarden (maximaal',
     timerNote: 'Gesprekstijd (richtlijn):',
     naarUitkomsten: 'Naar de uitkomsten',
-    overslaan: 'Sla de kaart over',
+    overslaan: 'Sla dit teamgesprek over',
     pauze: 'Timer pauzeren',
     verleng: '+1 minuut',
     placeholder: 'Eén zin die jullie als team vastleggen…',
@@ -167,7 +167,7 @@ describe('GesprekskaartScherm — beeld', () => {
     expect(container.querySelector('button.btn.gold.big')).toBeTruthy();
     expect(
       [...container.querySelectorAll('button.btn.ghost')].some((b) =>
-        b.textContent?.includes('Sla de kaart over'),
+        b.textContent?.includes('Sla dit teamgesprek over'),
       ),
     ).toBe(true);
     expect(container.querySelector('.gk-waarden')).toBeTruthy();

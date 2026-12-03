@@ -53,6 +53,10 @@ describe('Landingspagina HomeScreen', () => {
     expect(r.container.querySelector('h1.landing-title')?.textContent).toBe('RECEPT');
     expect(r.container.querySelectorAll('.landing-ep-card')).toHaveLength(5);
     expect(r.container.textContent).toContain('worstenbroodjesfabriek');
+    const lead = r.container.querySelector('.landing-lead')?.textContent?.trim();
+    expect(lead).toBe('Een worstenbroodjesfabriek. Vijf tijdperken.');
+    expect(lead).not.toContain('Jullie beslissen');
+    expect(r.container.textContent).toContain('Het MT vergadert. Jullie beslissen.');
   });
 
   it('(b) kaarten disabled bij korte voornaam, actief daarna', () => {
@@ -293,12 +297,13 @@ describe('Intro register en IntroPhase', () => {
     expect(r.container.textContent).not.toContain('Jullie zijn ,');
   });
 
-  it('A1 intro UI: geen conceptskelet, wel 8 punten', () => {
+  it('A1 intro UI: geen conceptskelet, wel budget in gulden', () => {
     const r = introWithPeriod(1);
     root = r.root;
     const t = r.container.textContent ?? '';
     expect(t.toLowerCase()).not.toContain('conceptskelet');
     expect(t).not.toMatch(/mln/i);
-    expect(t).toContain('8 punten');
+    expect(t).toContain('Jullie budget deze ronde: f 8.000,–');
+    expect(t).not.toMatch(/\b8 punten\b/i);
   });
 });

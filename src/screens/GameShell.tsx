@@ -12,6 +12,8 @@ import { LensDilemmaPanel } from '../components/LensDilemmaPanel';
 import { ConceptDocentBanner } from '../components/ConceptDocentBanner';
 import { TijdgeestGeluidPanel } from '../components/TijdgeestGeluid';
 import { DashboardColumn } from '../components/DashboardColumn';
+import { InstrumentPanelHead } from '../components/instrument/InstrumentPanelHead';
+import { TijdperkInstrument } from '../components/instrument/TijdperkInstrument';
 import { FilmOverlay } from '../components/FilmOverlay';
 import { PeriodThemeScope } from '../components/PeriodThemeScope';
 import { StepsNav } from '../components/StepsNav';
@@ -19,13 +21,13 @@ import { PhonePanel } from '../components/PhonePanel';
 import { MessageToastHost } from '../components/MessageToast';
 import { SyncModalRound, useUiModals } from '../context/UiModalsContext';
 import { useMessageDelivery } from '../hooks/useMessageDelivery';
-import { bcalc, engineContext } from '../game/budgetUi';
+import { engineContext } from '../game/budgetUi';
 import { showBriefjePanel, showPhonePanel, showSmsDilemmaPanel, showLensDilemmaPanel } from '../game/commPanel';
 import { resolveFilmScript } from '../game/filmResolve';
 import { roundDefFor } from '../game/roundSource';
 import type { GameAction } from '../game/gameReducer';
 import type { GameUiState } from '../game/uiTypes';
-import { mln, pad2, budgetPuntenLabel } from '../lib/format';
+import { formatBedrag, mln, muntIsGulden, pad2 } from '../lib/format';
 import { ArgumentPhase } from './phases/ArgumentPhase';
 import { BesluitPhase } from './phases/BesluitPhase';
 import { ColdPhase } from './phases/ColdPhase';
@@ -90,16 +92,22 @@ export function GameShell({
   const D = roundDefFor(state);
   const budget = content.usesDemoBudget ? budgetOf(round, ctx) : budgetOfDef(D, round, ctx);
   const interventie = usesInterventieMotor(state.episode);
+  const budgetVariant = muntIsGulden(meta.periodKey) ? 'kasboek' : ('standaard' as const);
   const budgetHeader = interventie
-    ? budgetPuntenLabel(bcalc(state, state.rounds[round], ctx).left, 'gulden') +
-      ` / ${budgetVoorRonde(state.episode as Exclude<EpisodeId, 4>, round)}`
+    ? formatBedrag(
+        budgetVoorRonde(state.episode as Exclude<EpisodeId, 4>, round),
+        meta.periodKey,
+        budgetVariant,
+      )
     : mln(budget);
   const showRoom =
     phase === 'onderzoek' || phase === 'besluit' || phase === 'argument' || phase === 'uitkomst' || phase === 'scan';
   const film = state.filmKind ? <FilmLayer state={state} dispatch={dispatch} /> : null;
   const dashTitle = content.usesDemoBudget
     ? 'CONTROLEKAMER'
-    : PERIOD_THEMES[meta.periodKey].dashboardLabel.toUpperCase();
+    : interventie
+      ? PERIOD_THEMES[meta.periodKey].dashboardLabel
+      : PERIOD_THEMES[meta.periodKey].dashboardLabel.toUpperCase();
   const multiRound = content.roundCount === 2;
   const dilemmaDef = content.dilemma;
 
@@ -250,9 +258,17 @@ export function GameShell({
                 <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             </button>
-            <div className="hbud">
-              <small>Budget ronde {round}</small>
-              <b>{budgetHeader}</b>
+            <div className={`hbud${interventie ? ' hbud--interventie' : ''}`}>
+              {interventie ? (
+                <b>
+                  Budget ronde {round}: {budgetHeader}
+                </b>
+              ) : (
+                <>
+                  <small>Budget ronde {round}</small>
+                  <b>{budgetHeader}</b>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -270,6 +286,16 @@ export function GameShell({
         {showRoom ? (
           <div className="grid">
             <main>
+              {interventie && phase !== 'uitkomst' ? (
+                <div className="instrument-mobile-slot">
+                  <PeriodThemeScope periodKey={meta.periodKey} hideMeta>
+                    <section className="panel period-panel instrument-panel instrument-panel--mobiel">
+                      <InstrumentPanelHead periodKey={meta.periodKey} badge="LIVE" />
+                      <TijdperkInstrument state={state} stand="live" compact />
+                    </section>
+                  </PeriodThemeScope>
+                </div>
+              ) : null}
               {phase === 'onderzoek' ? <OnderzoekPhase state={state} dispatch={dispatch} /> : null}
               {phase === 'besluit' ? <BesluitPhase state={state} dispatch={dispatch} /> : null}
               {phase === 'argument' ? <ArgumentPhase state={state} dispatch={dispatch} /> : null}
@@ -302,13 +328,24 @@ export function GameShell({
                   periodKey={meta.periodKey}
                 />
               ) : null}
-              <PeriodThemeScope periodKey={meta.periodKey}>
-                <section className="panel period-panel">
-                  <div className="ph">
-                    <h2>{dashTitle}</h2>
-                    <span className="live">LIVE</span>
-                  </div>
-                  <DashboardColumn state={state} />
+              <PeriodThemeScope periodKey={meta.periodKey} hideMeta>
+                <section
+                  className={`panel period-panel instrument-panel${interventie ? ' instrument-panel--zij' : ''}${interventie && phase === 'uitkomst' ? ' instrument-panel--zij-uitkomst' : ''}`}
+                >
+                  {interventie ? (
+                    <>
+                      <InstrumentPanelHead periodKey={meta.periodKey} badge="LIVE" />
+                      <TijdperkInstrument state={state} stand="live" />
+                    </>
+                  ) : (
+                    <>
+                      <div className="ph instrument-ph">
+                        <h2>{dashTitle}</h2>
+                        <span className="live">LIVE</span>
+                      </div>
+                      <DashboardColumn state={state} />
+                    </>
+                  )}
                 </section>
               </PeriodThemeScope>
               <TijdgeestGeluidPanel

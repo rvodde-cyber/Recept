@@ -1,9 +1,18 @@
 # Voortgang Recept
 
-Laatst bijgewerkt: **27 november 2026** (terugblik / spiegelfeedback).
+Laatst bijgewerkt: **3 december 2026** (jongeren-norm + trailer-laden + 4G-meting).
 
 ## Afgerond in deze sessie
 
+- **Afleveringstrailer:** geen preload alle shots; posterlaadstand + Overslaan meteen; jpg-first via `data/trailerBeeldFormaat.ts`; timeout 5 s eerste beeld; tests `episodeTrailerPhase.test.ts`.
+- **Uitkomst-knoppen:** `src/lib/uitkomstEindeCopy.ts` (ronde 1 vs laatste ronde).
+- **Spelerteksten:** Opvolging bevestiging; uitleg stappen t.o.v. einde-knop; geen TODO meer zichtbaar op opvolging.
+- **Cache:** `public/_headers` — `/assets/*` immutable, `/beelden/*` 7 dagen (gekopieerd naar `dist/_headers`).
+- **4G-meting:** `docs/METING-4G.md`, screenshots `docs/screens/mobiel/`, script `scripts/meting-4g.mjs` (+ eenmalige Playwright in `scripts/.meting-pkg/`).
+
+## Afgerond (eerdere sessie 27 nov)
+
+- **Instrument per tijdperk (fase 1):** `TijdperkInstrument`, Standaard + Kasboek 1984, integratie GameShell/Uitkomst; zie `docs/INSTRUMENTEN.md`.
 - **Terugblik:** fase na slotfilm, regels + tests, team/docent/export, reeksterugblik op landingspagina; zie `docs/TERUGBLIK.md`.
 
 ## Afgerond (eerdere sessie 27 nov)

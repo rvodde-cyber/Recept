@@ -53,6 +53,36 @@ button, input { font: inherit; color: inherit; }
 .steps li { font-family: var(--data); font-size: 13px; color: var(--soft); padding: 6px 10px; border: 1px solid var(--line); background: var(--panel); }
 .steps li.done { color: var(--ink); }
 .steps li.now { color: var(--bg); background: var(--cyan); border-color: var(--cyan); }
+.steps-nav { margin-top: 14px; }
+.steps-compact-summary {
+  display: none;
+  margin: 0 0 6px;
+  font-family: var(--data);
+  font-size: 12px;
+  color: var(--soft);
+}
+.steps--scroll {
+  scroll-padding-inline: 8px;
+}
+@media (max-width: 480px) {
+  .steps-compact-summary { display: block; }
+  .steps--stappen.steps--scroll {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    grid-template-columns: unset;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    margin-top: 0;
+  }
+  .steps--scroll li {
+    flex: 0 0 auto;
+    min-width: 4.75rem;
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+}
 .cold-open-kop {
   margin: 0 0 6px;
   font-size: 14px;
@@ -265,7 +295,14 @@ button, input { font: inherit; color: inherit; }
 .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-gap: 8px; }
 .cardt { text-align: left; border: 1px solid var(--line); background: var(--panel-2); padding: 12px; min-height: 150px; cursor: pointer; width: 100%; position: relative; }
 .cardt .id { font-family: var(--data); font-size: 30px; line-height: 1; color: var(--soft); display: block; margin-bottom: 8px; }
-.cardt .t { font-weight: 600; display: block; font-size: 15px; }
+.cardt .t {
+  font-weight: 600;
+  display: block;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.cardt .id--keuze { font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
 .cardt .d { display: block; font-size: 13px; color: var(--soft); margin-top: 6px; }
 .cardt[aria-pressed="true"] { border-color: var(--cyan); background: var(--cyan-dim); }
 .cardt[aria-pressed="true"] .id { color: var(--cyan); }
@@ -466,6 +503,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hbud small { display: block; font-size: 11px; color: var(--soft); font-family: var(--sans); }
 .hbud b { font-size: 19px; font-weight: 600; color: var(--cyan); }
 .hbud.neg b { color: var(--amber); }
+.hbud--interventie b { font-size: clamp(12px, 3.2vw, 19px); white-space: nowrap; font-weight: 600; }
 .hud .ib { background: var(--panel-2); border-color: var(--line); color: var(--ink); border-radius: 0; }
 .timer.off { opacity: .4; }
 
@@ -2409,8 +2447,11 @@ select:focus-visible {
   overflow: hidden;
 }
 .episode-trailer--loading {
-  display: grid;
-  place-items: center;
+  background: radial-gradient(ellipse 70% 55% at 50% 42%, rgba(18, 28, 38, 0.92), #06080c 72%);
+}
+.episode-trailer--loading .episode-trailer__title {
+  position: absolute;
+  inset: 0;
 }
 .episode-trailer__media {
   position: absolute;
@@ -2516,6 +2557,24 @@ select:focus-visible {
   color: var(--soft);
   margin: 0;
 }
+.episode-trailer__title-deel,
+.episode-trailer__title-jaar {
+  font-family: var(--data);
+  font-size: clamp(11px, 1.6vw, 14px);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin: 4px 0 0;
+}
+.episode-trailer__title-naam {
+  font-family: var(--serif);
+  font-size: clamp(20px, 4.5vw, 36px);
+  font-weight: 400;
+  margin: 8px 0 0;
+  color: var(--cream);
+  max-width: 18ch;
+  line-height: 1.25;
+}
 .episode-trailer__skip {
   position: absolute;
   top: max(12px, env(safe-area-inset-top));
@@ -2578,4 +2637,274 @@ select:focus-visible {
   margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
+}
+
+/* Tijdperk-instrument (interventie-delen) */
+.instrument-mobile-slot { display: none; margin-bottom: 10px; }
+.instrument-panel--zij { display: block; }
+.period-panel.instrument-panel {
+  color: var(--period-text, var(--ink));
+}
+.instrument-ph h2 {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--period-text, var(--ink));
+  font-family: var(--font-display, var(--period-ui-font, var(--sans)));
+  font-weight: 600;
+  max-width: 18em;
+  line-height: 1.25;
+}
+.instrument-ph .live,
+.instrument-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--period-accent, var(--cyan));
+}
+.instrument-badge--uitkomst::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--period-accent, var(--cyan));
+  margin-right: 6px;
+}
+.instrument { font-family: var(--period-ui-font, var(--sans)); color: var(--period-text, var(--ink)); }
+.uitkomst-instrument-wrap {
+  margin-bottom: 14px;
+}
+.uitkomst-instrument-wrap .instrument-panel--uitkomst {
+  margin-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.uitkomst-instrument-vraag {
+  margin-top: 0;
+  margin-bottom: 14px;
+  border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--amber-dim);
+}
+.period-panel .uitkomst-instrument-vraag {
+  border-color: color-mix(in srgb, var(--period-accent, var(--amber)) 45%, var(--amber));
+}
+.instrument-tegels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.instrument-tegel {
+  border: 1px solid color-mix(in srgb, var(--period-accent, var(--line)) 35%, var(--line));
+  background: color-mix(in srgb, var(--period-panel, var(--panel)) 92%, var(--period-bg, transparent));
+  padding: 10px 10px 8px;
+  min-width: 0;
+}
+.instrument-tegel-label {
+  display: block;
+  font-family: var(--period-data-font, var(--data));
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--period-muted, var(--soft));
+  margin-bottom: 4px;
+}
+.instrument-tegel-waarde-rij {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 32px;
+}
+.instrument-tegel-waarde {
+  font-family: var(--period-data-font, var(--data));
+  font-size: clamp(28px, 5vw, 32px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--period-text, var(--ink));
+}
+.instrument-tegel-eenheid {
+  font-family: var(--period-data-font, var(--data));
+  font-size: 13px;
+  color: var(--period-muted, var(--soft));
+}
+.instrument-balk {
+  height: 4px;
+  margin: 8px 0 6px;
+  background: color-mix(in srgb, var(--period-muted, var(--line)) 25%, transparent);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.instrument-balk-vulling {
+  display: block;
+  height: 100%;
+  background: var(--period-accent, var(--cyan));
+  transition: width 400ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .instrument-balk-vulling,
+  .instrument-value,
+  .kasboek-nieuw { transition: none !important; }
+}
+.instrument-value { transition: opacity 400ms ease, transform 400ms ease; }
+.instrument-diff {
+  margin: 0;
+  font-family: var(--period-data-font, var(--data));
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--period-muted, var(--soft));
+}
+.instrument-diff--beter { color: var(--period-success, var(--cyan)); }
+.instrument-diff--slechter { color: var(--period-danger, var(--amber)); }
+.instrument-kas {
+  margin: 10px 0 0;
+  font-family: var(--period-data-font, var(--data));
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--period-text, var(--ink));
+}
+.instrument--compact .instrument-compact-rij {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+.instrument-compact-rij--1col {
+  grid-template-columns: minmax(0, 1fr);
+}
+.instrument--compact .instrument-compact-rij li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.instrument--compact .instrument-compact-rij li {
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  background: var(--period-panel, var(--panel));
+}
+.instrument-compact-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--period-muted, var(--soft));
+}
+.instrument-compact-waarde {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  font-family: var(--period-data-font, var(--data));
+}
+.instrument-compact .instrument-diff { font-size: 11px; }
+.instrument--kasboek .kasboek-blad {
+  background: var(--period-panel, #fff9f0);
+  color: var(--period-text, #2c2416);
+  padding: 12px 14px 10px;
+  border: 1px solid color-mix(in srgb, var(--period-accent, #8b4513) 40%, #d4c4a8);
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 23px,
+      color-mix(in srgb, var(--period-accent, #8b4513) 12%, transparent) 23px,
+      color-mix(in srgb, var(--period-accent, #8b4513) 12%, transparent) 24px
+    );
+}
+.kasboek-grid-kop {
+  display: none;
+}
+@media (min-width: 520px) {
+  .kasboek-grid-kop {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1.2fr;
+    gap: 8px;
+    font-family: var(--font-display, var(--period-ui-font));
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--period-muted, var(--soft));
+  }
+}
+.kasboek-rij {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--period-accent, #8b4513) 18%, transparent);
+  position: relative;
+  min-width: 0;
+}
+@media (min-width: 520px) {
+  .kasboek-rij {
+    display: grid;
+    grid-template-columns: minmax(5.5em, 1.1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 8px 12px;
+    align-items: baseline;
+  }
+  .kasboek-rij .kasboek-kantlijn { grid-column: 1 / -1; }
+}
+.kasboek-kop {
+  display: block;
+  font-family: var(--font-display, var(--period-ui-font));
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.kasboek-diff,
+.kasboek-waarden {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kasboek-waarden {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+.kasboek-oud {
+  font-family: var(--font-data, var(--period-data-font));
+  font-size: 16px;
+  text-decoration: line-through;
+  color: var(--period-muted, var(--soft));
+  opacity: 0.85;
+}
+.kasboek-nieuw {
+  font-family: var(--font-data, var(--period-data-font));
+  font-size: clamp(26px, 4vw, 30px);
+  font-weight: 700;
+  transition: opacity 400ms ease;
+}
+.kasboek-kantlijn {
+  margin: 6px 0 0;
+  padding-left: 10px;
+  border-left: 2px solid color-mix(in srgb, var(--period-accent, #8b4513) 45%, #ccc);
+  font-family: var(--font-hand, cursive);
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--period-muted, var(--soft));
+  max-width: 28em;
+}
+.kasboek-kasbedrag {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--font-data, var(--period-data-font));
+}
+@media (max-width: 1100px) {
+  .instrument-mobile-slot { display: block; }
+  .instrument-panel--zij { display: none; }
+  .instrument-panel--zij-uitkomst { display: none; }
+}
+@media (min-width: 1101px) {
+  .instrument-mobile-slot { display: none; }
 }

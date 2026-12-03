@@ -14,6 +14,7 @@ describe('openingsscène briefing', () => {
     expect(SCENE_BRIEFING_BODY).toContain('vlak voordat jullie beslissen');
     expect(SCENE_BRIEFING_BODY).toContain('onder tafel');
     expect(SCENE_BRIEFING_FOLLOW).toContain('twee interventies');
+    expect(SCENE_BRIEFING_FOLLOW).toContain('maximaal 3');
     expect(SCENE_BRIEFING_TIMER_HINT).toContain('op de knop drukken');
     expect(SCENE_BRIEFING_TEMPO_AUTO).toContain('Pauzeer de automatische weergave');
     expect(EPISODES).toHaveLength(5);

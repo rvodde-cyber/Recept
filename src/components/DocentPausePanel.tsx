@@ -180,7 +180,7 @@ export function DocentPausePanel({ state, dispatch }: Props) {
             <thead>
               <tr>
                 <th>Kaart</th>
-                <th>Zin team</th>
+                <th>Onze keuze</th>
                 <th>Waarden</th>
               </tr>
             </thead>

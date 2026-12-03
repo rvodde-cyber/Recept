@@ -147,7 +147,7 @@ export function GesprekskaartPhase({
             </div>
 
             <label className="lab" htmlFor="gk-zin">
-              Onze zin
+              Onze keuze
             </label>
             <div className="field-wrap">
               <textarea
@@ -189,7 +189,7 @@ export function GesprekskaartPhase({
                 Naar de uitkomsten
               </button>
               <button type="button" className="btn ghost" onClick={overslaan}>
-                Sla de kaart over
+                Sla dit teamgesprek over
               </button>
             </div>
           </article>

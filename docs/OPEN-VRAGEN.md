@@ -14,6 +14,8 @@
 | 10 | Terugblik teksten en drempels | Richard beoordeelt na speeltest (`KANT_DREMPEL_MIN`, symmetrie, A4-kaartkanten). | wacht speeltest |
 | 11 | Terugblik ↔ DID | Koppeling patroon aan Zien–Voelen–Wegen–Handelen–Volhouden (later). | open |
 | 12 | Terugblik over apparaten | Alleen localStorage; geen sync tussen toestellen. | bewuste keuze nov 2026 |
+| 13 | Bundle size / code-split | `index-*.js` ~529 KB na build; LCP land ~1,5 s op trage 4G haalt norm, maar margin voor fonts + beelden op 3G. Zie `docs/METING-4G.md`. | meting dec 2026 |
+| 14 | Opvolging gevolgen ep 4/5 | Keuze A3 wordt opgeslagen; `data/opvolging.ts` heeft nog TODO voor scenario-filters — niet zichtbaar voor spelers. | data later |
 
 ## Orakeltoon, te beoordelen door Richard
 

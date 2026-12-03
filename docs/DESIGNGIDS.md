@@ -35,7 +35,7 @@ Elk scherm opent **bovenaan**: bij wissel van landingspagina, uitleg, aflevering
 
 ## 2. Kleur, typografie en thema per periode
 
-Bron: `themes/periods.ts` (`PERIOD_THEMES`). Dashboard-label en widgets zijn gedefinieerd; in de UI is vooral **2026** uitgewerkt (TEMPO-controlekamer). Andere periodes hebben thema-tokens, beperkte widget-implementatie in skeleton.
+Bron: `themes/periods.ts` (`PERIOD_THEMES`). **Interventie-delen (A1–A3, A5):** meters via `TijdperkInstrument` (`docs/INSTRUMENTEN.md`) — Standaard 2×2 tegels; **1984** kasboekpapier met kantlijn Lies. **A4** blijft ringen in `DashboardColumn`. Widget-lijst in `periods.ts` is metadata; zichtbaar in `PeriodThemeScope` tenzij `hideMeta`.
 
 | Periode | Jaar | Titel | Dashboard-label | Achtergrond | Accent | UI-font | Data-font | Widgets (data) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

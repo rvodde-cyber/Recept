@@ -9,6 +9,8 @@ import { focusScreenHeading } from '../../lib/focusScreenHeading';
 import { usePrefersReducedMotion } from '../../lib/prefersReducedMotion';
 import { loadTerugblikZichtbaarVoorTeams } from '../../lib/terugblikSettings';
 import { DocentTerugblikBlock } from '../../components/DocentTerugblikBlock';
+import { usesInterventieMotor } from '@data/episodes/motor';
+import { interventieKeuzeIndex, interventieKeuzeLabel } from '../../lib/interventieKeuzeLabel';
 import { roundDefFor } from '../../game/roundSource';
 import { computeTerugblikDeel } from '../../game/terugblik/regels';
 import { bewaarTerugblikDeel } from '../../game/terugblik/opslag';
@@ -23,11 +25,19 @@ import {
 } from '../../game/terugblik/teksten';
 
 function kaartNaam(state: GameUiState, round: 1 | 2, id: string): string {
+  const D = roundDefFor({ ...state, round });
   if (state.episode === 4) {
-    const c = roundDefFor({ ...state, round }).cards.find((x) => x.id === id);
+    const c = D.cards.find((x) => x.id === id);
     return c?.t ?? id;
   }
-  return INTERVENTIE_BY_ID[id]?.naam ?? id;
+  const naam = INTERVENTIE_BY_ID[id]?.naam ?? id;
+  if (usesInterventieMotor(state.episode)) {
+    const idx = interventieKeuzeIndex(round, id, D.cards.map((c) => c.id));
+    if (idx >= 0) {
+      return `${interventieKeuzeLabel(round, idx)} — ${naam}`;
+    }
+  }
+  return naam;
 }
 
 export function TerugblikPhase({

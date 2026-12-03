@@ -14,6 +14,7 @@ import {
 } from '@engine/interventieCompute';
 import { applyInterventieHidden } from './interventieHidden';
 import { applyAutoFixBud } from './budgetFix';
+import { MAX_ONDERZOEKEN_PER_RONDE } from './onderzoekLimiet';
 import { freshGame, freshEpisode, freshRoundUi, vermoedenQ } from './budgetUi';
 import { roundDefFor } from './roundSource';
 import { stubComputeResult } from './stubCompute';
@@ -187,7 +188,7 @@ export function gameReducer(state: GameUiState, action: GameAction): GameUiState
       const has = r.acties.includes(action.id);
       let acties = r.acties;
       if (has) acties = acties.filter((x) => x !== action.id);
-      else if (acties.length < 3) acties = [...acties, action.id];
+      else if (acties.length < MAX_ONDERZOEKEN_PER_RONDE) acties = [...acties, action.id];
       return { ...state, rounds: { ...state.rounds, [state.round]: { ...r, acties } } };
     }
     case 'SET_VERM':

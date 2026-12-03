@@ -1,6 +1,6 @@
 import { usesInterventieMotor } from '@data/episodes/motor';
 import { budgetVoorRonde } from '@data/interventies/vertaaltabel';
-import type { EpisodeId } from '@data/episodes/meta';
+import { episodeMeta, type EpisodeId } from '@data/episodes/meta';
 import { TaskBar } from '../../components/TaskBar';
 import { ConceptDocentBanner } from '../../components/ConceptDocentBanner';
 import { useDocentMode } from '../../hooks/useDocentMode';
@@ -8,7 +8,8 @@ import { needTextBesluit, okBesluitKeuze } from '../../game/besluitRules';
 import { budgetBlockMessage, canAutoFixBudget } from '../../game/budgetFix';
 import { bcalc, engineContext } from '../../game/budgetUi';
 import { roundDefFor } from '../../game/roundSource';
-import { eur, budgetPuntenLabel, kostEur } from '../../lib/format';
+import { interventieKeuzeLabel } from '../../lib/interventieKeuzeLabel';
+import { eur, formatBedrag, kostEur, muntIsGulden } from '../../lib/format';
 import type { GameAction } from '../../game/gameReducer';
 import type { GameUiState } from '../../game/uiTypes';
 
@@ -26,6 +27,7 @@ export function BesluitPhase({ state, dispatch }: { state: GameUiState; dispatch
   const budgetMsg = budgetBlockMessage(state);
   const showAutoFix = budgetMsg != null && canAutoFixBudget(state);
   const interventie = usesInterventieMotor(state.episode);
+  const periodKey = episodeMeta(state.episode).periodKey;
 
   return (
     <>
@@ -35,15 +37,17 @@ export function BesluitPhase({ state, dispatch }: { state: GameUiState; dispatch
         title="BESLISSEN"
         lead={
           interventie
-            ? 'Kies twee interventies binnen acht punten. Daarna leggen jullie uit waarom.'
+            ? 'Kies twee interventies binnen jullie budget. Daarna leggen jullie uit waarom.'
             : 'Kies twee interventies, pas de begroting aan en bepaal of jullie het advies van PILOT volgen of zelf wegen.'
         }
         sub='Is alles ingevuld? Ga verder naar jullie argument. Wat er nog ontbreekt, staat daaronder.'
       />
-      <div className="q">
-        <span className="tag">VRAAG</span>
-        <p>{D.q2}</p>
-      </div>
+      {interventie ? null : (
+        <div className="q">
+          <span className="tag">VRAAG</span>
+          <p>{D.q2}</p>
+        </div>
+      )}
       {interventie ? null : (
       <div className="pilot">
         <span className="k">▲ PILOT ADVIES</span>
@@ -75,7 +79,7 @@ export function BesluitPhase({ state, dispatch }: { state: GameUiState; dispatch
           <span className="count">{R.cards.length} / 2</span>
         </div>
         <div className="cards">
-          {D.cards.map((k) => {
+          {D.cards.map((k, cardIndex) => {
             const on = R.cards.includes(k.id);
             const lock = !interventie && pl && k.id === D.pilotCard;
             const off = (!on && R.cards.length >= 2) || lock;
@@ -87,15 +91,26 @@ export function BesluitPhase({ state, dispatch }: { state: GameUiState; dispatch
                 aria-pressed={on}
                 disabled={off}
                 onClick={() => dispatch({ type: 'TOGGLE_CARD', id: k.id })}
+                data-interventie-id={k.id}
               >
                 {k.id === D.pilotCard && !interventie ? <span className="pl">PILOT</span> : null}
                 {docent && k.status === 'concept' ? <span className="concept-tag">CONCEPT</span> : null}
-                <span className="id">{k.id}</span>
-                <span className="t">{k.t}</span>
+                {interventie ? (
+                  <span className="id id--keuze">{interventieKeuzeLabel(round, cardIndex)}</span>
+                ) : (
+                  <span className="id">{k.id}</span>
+                )}
+                <span className="t" lang="nl">
+                  {k.t}
+                </span>
                 <span className="d">{k.d}</span>
                 <span className="eur">
                   {interventie
-                    ? budgetPuntenLabel(k.kosten, 'gulden')
+                    ? formatBedrag(
+                        k.kosten,
+                        periodKey,
+                        muntIsGulden(periodKey) ? 'kasboek' : 'standaard',
+                      )
                     : k.kosten < 0
                       ? `levert ${eur(-kostEur(k.kosten))} op`
                       : eur(kostEur(k.kosten))}
@@ -112,17 +127,30 @@ export function BesluitPhase({ state, dispatch }: { state: GameUiState; dispatch
         {interventie ? (
           <>
             <p className="note">
-              Jullie hebben {budgetVoorRonde(state.episode as Exclude<EpisodeId, 4>, round)} punten deze ronde — in
-              1984 uitgedrukt in gulden op het kasboek.
+              Jullie budget deze ronde:{' '}
+              {formatBedrag(
+                budgetVoorRonde(state.episode as Exclude<EpisodeId, 4>, round),
+                periodKey,
+                'kasboek',
+              )}
+              .
             </p>
             <div className="bsum">
               <div>
                 <span>Interventies</span>
-                <b>{budgetPuntenLabel(b.iv, 'gulden')}</b>
+                <b>
+                  {formatBedrag(b.iv, periodKey, muntIsGulden(periodKey) ? 'kasboek' : 'standaard')}
+                </b>
               </div>
               <div className={`left ${b.left < 0 ? 'neg' : 'pos'}`}>
                 <span>{b.left < 0 ? 'Tekort' : 'Nog beschikbaar'}</span>
-                <b>{budgetPuntenLabel(Math.abs(b.left), 'gulden')}</b>
+                <b>
+                  {formatBedrag(
+                    Math.abs(b.left),
+                    periodKey,
+                    muntIsGulden(periodKey) ? 'kasboek' : 'standaard',
+                  )}
+                </b>
               </div>
             </div>
           </>

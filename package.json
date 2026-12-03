@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "validate": "tsx scripts/validate-data.ts",
     "generate:golden": "tsx scripts/generate-golden.ts",
-    "qr": "tsx scripts/generate-qr-student.ts"
+    "qr": "tsx scripts/generate-qr-student.ts",
+    "screens:mobiel": "node scripts/.meting-pkg/run-screenshots.mjs"
   },
   "dependencies": {
     "@fontsource/caveat": "^5.3.0",

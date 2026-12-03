@@ -26,7 +26,7 @@ Elke aflevering opent, net vóór de trailer, met een korte introtekst in drie v
 
 **Geschiedenis.** Drie vestigingen nu: Tilburg, Waalwijk, Dongen. Harrie is 54 en voelt voor het eerst dat hij niet overal tegelijk kan zijn. Net is Van Gorp Machinebouw B.V. opgericht: de eigen werkplaats van het bedrijf is een zelfstandige onderneming geworden, met een eigen directeur en eigen cijfers. Aan de ene kant van de tafel zit zijn dochter Sanne, 32, die elk proces in de fabriek kent omdat ze er letterlijk in is opgegroeid. Aan de andere kant zijn zoon Marco, net dertig, met een gloednieuw pak en een stem die nooit twijfelt.
 
-**Uitdagingen.** De vestigingen gaan steeds meer hun eigen gang; het hoofdkantoor in Tilburg ziet de cijfers pas als het al te laat is om bij te sturen. En er hangt een vraag boven de tafel die niemand hardop stelt: wie neemt het straks over, en op basis waarvan beslist een vader dat eigenlijk?
+**Uitdagingen.** De vestigingen gaan steeds meer hun eigen gang; het hoofdkantoor in Tilburg ziet de cijfers pas als het al te laat is om bij te sturen. En er hangt een vraag in de lucht die niemand hardop stelt: wie neemt het straks over, en op basis waarvan beslist een vader dat eigenlijk?
 
 **Hints.** Wie het langst heeft meegedraaid, is niet vanzelfsprekend wie het hardst zijn stem verheft. Let op wie er aan deze tafel zwijgt, en waarom.
 

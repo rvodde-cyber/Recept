@@ -54,9 +54,7 @@ export function HomeScreen({
           <p className="landing-kicker">EEN HR-DRAMA IN VIJF AFLEVERINGEN</p>
           <h1 className="landing-title">RECEPT</h1>
           <p className="landing-tagline landing-tagline--italic">Van Gorp Drones</p>
-          <p className="landing-lead">
-            Een worstenbroodjesfabriek. Vijf tijdperken. Jullie beslissen.
-          </p>
+          <p className="landing-lead">Een worstenbroodjesfabriek. Vijf tijdperken.</p>
           <p className="landing-accent landing-tagline--italic">Het MT vergadert. Jullie beslissen.</p>
 
           <div className="landing-data" aria-hidden="true">

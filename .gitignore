@@ -1,9 +1,14 @@
 node_modules
+scripts/.meting-pkg/node_modules
+scripts/.meting-pkg/package-lock.json
 dist
 *.local
 .DS_Store
 beelden-bron/
 dist-cloudflare/
+docs/screens/mobiel/01-landingspagina.png
+scripts/debug-cold.png
+scripts/meting-4g-output.json
 .netlify/
 *.zip
 zihmLKZ2
