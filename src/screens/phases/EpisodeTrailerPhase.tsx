@@ -2,10 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { TIJDGEEST } from '@data/episodes/tijdgeest';
 import { trailerVoorAflevering, trailerVerborgenTekst } from '@data/trailers';
 import type { TrailerBeweging, TrailerShot } from '@data/schemas/trailers.schema';
-import { probeBeeldUrl, filterLoadableShotCodes } from '../../lib/trailerProbe';
+import { probeTrailerBeeld } from '../../lib/trailerProbe';
 import { usePrefersReducedMotion } from '../../lib/prefersReducedMotion';
 import type { GameAction } from '../../game/gameReducer';
 import type { GameUiState } from '../../game/uiTypes';
+
+const EERSTE_BEELD_TIMEOUT_MS = 5000;
 
 type Props = {
   state: GameUiState;
@@ -23,7 +25,8 @@ export function EpisodeTrailerPhase({ state, dispatch }: Props) {
   const reduced = usePrefersReducedMotion();
   const base = import.meta.env.BASE_URL;
   const def = trailerVoorAflevering(state.episode);
-  const [shots, setShots] = useState<TrailerShot[] | null>(null);
+  const shots = def.shots;
+  const tk = def.titelkaart;
   const [idx, setIdx] = useState(0);
   const [showTitle, setShowTitle] = useState(false);
   const [front, setFront] = useState<Layer | null>(null);
@@ -31,6 +34,9 @@ export function EpisodeTrailerPhase({ state, dispatch }: Props) {
   const [showBack, setShowBack] = useState(false);
   const showBackRef = useRef(false);
   const hasShotLayerRef = useRef(false);
+  const successCountRef = useRef(0);
+  const titleMarkSeenRef = useRef(true);
+  const abortedRef = useRef(false);
   const keySeq = useRef(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const verborgen = useMemo(() => trailerVerborgenTekst(state.episode), [state.episode]);
@@ -44,22 +50,10 @@ export function EpisodeTrailerPhase({ state, dispatch }: Props) {
 
   const skip = useCallback(() => endTrailer(true), [endTrailer]);
 
-  useEffect(() => {
-    const codes = def.shots.map((s) => s.code);
-    let cancelled = false;
-    void filterLoadableShotCodes(codes, base).then((loadable) => {
-      if (cancelled) return;
-      if (loadable.length < 2) {
-        endTrailer(false);
-        return;
-      }
-      hasShotLayerRef.current = false;
-      setShots(def.shots.filter((s) => loadable.includes(s.code)));
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [base, def.shots, endTrailer]);
+  const beginTitleCard = useCallback((markSeen: boolean) => {
+    titleMarkSeenRef.current = markSeen;
+    setShowTitle(true);
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -88,13 +82,25 @@ export function EpisodeTrailerPhase({ state, dispatch }: Props) {
   }, [base, state.episode, state.tijdgeestGeluidAan]);
 
   useEffect(() => {
-    if (!shots?.length) return;
-    if (showTitle) {
-      const t = window.setTimeout(() => endTrailer(true), def.titelkaart.ms);
-      return () => window.clearTimeout(t);
+    if (!showTitle) return;
+    const t = window.setTimeout(() => endTrailer(titleMarkSeenRef.current), def.titelkaart.ms);
+    return () => window.clearTimeout(t);
+  }, [def.titelkaart.ms, endTrailer, showTitle]);
+
+  useEffect(() => {
+    if (abortedRef.current || showTitle) return;
+    if (!hasShotLayerRef.current && idx >= 2) {
+      abortedRef.current = true;
+      endTrailer(false);
+      return;
     }
     if (idx >= shots.length) {
-      setShowTitle(true);
+      if (successCountRef.current < 2) {
+        abortedRef.current = true;
+        endTrailer(false);
+      } else {
+        beginTitleCard(true);
+      }
       return;
     }
 
@@ -102,57 +108,64 @@ export function EpisodeTrailerPhase({ state, dispatch }: Props) {
     let cancelled = false;
     let timer = 0;
 
-    void probeBeeldUrl(shot.code, base).then((url) => {
-      if (cancelled) return;
-      if (!url) {
-        setIdx((i) => i + 1);
-        return;
-      }
-      keySeq.current += 1;
-      const layer: Layer = {
-        url,
-        klasse: trailerShotBewegingKlasse(shot.beweging, reduced),
-        key: keySeq.current,
-      };
-      if (!hasShotLayerRef.current) {
-        hasShotLayerRef.current = true;
-        setFront(layer);
-      } else if (showBackRef.current) {
-        setFront(layer);
-        showBackRef.current = false;
-        setShowBack(false);
-      } else {
-        setBack(layer);
-        showBackRef.current = true;
-        setShowBack(true);
-      }
+    const wachtOpEerste = !hasShotLayerRef.current;
 
-      const next = shots[idx + 1];
-      if (next) void probeBeeldUrl(next.code, base);
+    void probeTrailerBeeld(shot.code, base, wachtOpEerste ? { timeoutMs: EERSTE_BEELD_TIMEOUT_MS } : undefined).then(
+      (result) => {
+        if (cancelled || abortedRef.current) return;
 
-      timer = window.setTimeout(() => setIdx((i) => i + 1), shot.ms);
-    });
+        if (result.status === 'timeout' && wachtOpEerste) {
+          beginTitleCard(false);
+          return;
+        }
+
+        if (result.status !== 'ok') {
+          setIdx((i) => i + 1);
+          return;
+        }
+
+        successCountRef.current += 1;
+        keySeq.current += 1;
+        const layer: Layer = {
+          url: result.url,
+          klasse: trailerShotBewegingKlasse(shot.beweging, reduced),
+          key: keySeq.current,
+        };
+        if (!hasShotLayerRef.current) {
+          hasShotLayerRef.current = true;
+          setFront(layer);
+        } else if (showBackRef.current) {
+          setFront(layer);
+          showBackRef.current = false;
+          setShowBack(false);
+        } else {
+          setBack(layer);
+          showBackRef.current = true;
+          setShowBack(true);
+        }
+
+        const next = shots[idx + 1];
+        if (next) void probeTrailerBeeld(next.code, base);
+
+        timer = window.setTimeout(() => setIdx((i) => i + 1), shot.ms);
+      },
+    );
 
     return () => {
       cancelled = true;
       if (timer) window.clearTimeout(timer);
     };
-  }, [base, def.titelkaart.ms, endTrailer, idx, reduced, shots, showTitle]);
+  }, [base, beginTitleCard, endTrailer, idx, reduced, shots, showTitle]);
 
-  if (!shots) {
-    return (
-      <div className="episode-trailer episode-trailer--loading" aria-busy="true">
-        <p className="sr-only">Trailer laden…</p>
-      </div>
-    );
-  }
-
-  const shot = idx < shots.length ? shots[idx] : shots[shots.length - 1];
-  const tk = def.titelkaart;
+  const awaitingFirstShot = !front && !showTitle && !abortedRef.current;
+  const shot: TrailerShot | undefined = idx < shots.length ? shots[idx] : shots[shots.length - 1];
   const crossfade = reduced ? '' : ' episode-trailer__shot--crossfade';
 
   return (
-    <div className="episode-trailer">
+    <div
+      className={`episode-trailer${awaitingFirstShot ? ' episode-trailer--loading' : ''}`}
+      aria-busy={awaitingFirstShot}
+    >
       <TrailerA11yTekst>
         <ol>
           {verborgen.map((line) => (
@@ -160,23 +173,31 @@ export function EpisodeTrailerPhase({ state, dispatch }: Props) {
           ))}
         </ol>
       </TrailerA11yTekst>
+      <p className="sr-only">Trailer laden…</p>
 
-      {!showTitle ? (
+      {awaitingFirstShot ? (
+        <div className="episode-trailer__title episode-trailer__title--poster" aria-hidden="true">
+          <h1 className="episode-trailer__title-mark">RECEPT</h1>
+          <p className="episode-trailer__title-deel">{tk.deel}</p>
+          <p className="episode-trailer__title-naam">{tk.naam}</p>
+          <p className="episode-trailer__title-jaar">{tk.jaar}</p>
+        </div>
+      ) : null}
+
+      {!showTitle && front ? (
         <>
           <div className="episode-trailer__media" aria-hidden="true">
-            {front ? (
-              <img
-                key={front.key}
-                src={front.url}
-                alt=""
-                className={`episode-trailer__shot episode-trailer__shot--layer${crossfade} ${
-                  showBack ? 'episode-trailer__shot--hidden' : 'episode-trailer__shot--visible'
-                } ${front.klasse}`}
-                style={{ ['--shot-ms' as string]: `${shots[Math.min(idx, shots.length - 1)]?.ms ?? 4000}ms` }}
-                decoding="async"
-                loading={idx === 0 ? 'eager' : 'lazy'}
-              />
-            ) : null}
+            <img
+              key={front.key}
+              src={front.url}
+              alt=""
+              className={`episode-trailer__shot episode-trailer__shot--layer${crossfade} ${
+                showBack ? 'episode-trailer__shot--hidden' : 'episode-trailer__shot--visible'
+              } ${front.klasse}`}
+              style={{ ['--shot-ms' as string]: `${shots[Math.min(idx, shots.length - 1)]?.ms ?? 4000}ms` }}
+              decoding="async"
+              loading={idx === 0 ? 'eager' : 'lazy'}
+            />
             {back ? (
               <img
                 key={back.key}
@@ -195,14 +216,16 @@ export function EpisodeTrailerPhase({ state, dispatch }: Props) {
             <p className="episode-trailer__tekst">{shot?.tekst}</p>
           </div>
         </>
-      ) : (
-        <div className="episode-trailer__title" aria-hidden="true">
+      ) : null}
+
+      {showTitle ? (
+        <div className="episode-trailer__title episode-trailer__title--poster" aria-hidden="true">
           <h1 className="episode-trailer__title-mark">RECEPT</h1>
-          <p className="episode-trailer__title-meta">
-            {tk.deel} · {tk.naam} · {tk.jaar}
-          </p>
+          <p className="episode-trailer__title-deel">{tk.deel}</p>
+          <p className="episode-trailer__title-naam">{tk.naam}</p>
+          <p className="episode-trailer__title-jaar">{tk.jaar}</p>
         </div>
-      )}
+      ) : null}
 
       <button type="button" className="btn ghost episode-trailer__skip" onClick={skip}>
         Overslaan

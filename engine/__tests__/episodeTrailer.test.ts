@@ -94,22 +94,24 @@ describe('afleveringstrailer (vóór intro)', () => {
     }
   });
 
-  it('(c) ontbrekende shotcodes: filter houdt volgorde', async () => {
-    const { filterLoadableShotCodes } = await import('../../src/lib/trailerProbe');
+  it('(c) jpg-first bij I1: geen .webp als eerste URL', async () => {
+    const { probeTrailerBeeld } = await import('../../src/lib/trailerProbe');
     const orig = globalThis.Image;
-    const ok = new Set(['I1', 'I2', 'SKIP', 'T4']);
+  const seen: string[] = [];
     class MockImage {
       onload: (() => void) | null = null;
       onerror: (() => void) | null = null;
       set src(v: string) {
-        const hit = [...ok].find((c) => v.includes(c));
-        queueMicrotask(() => (hit && hit !== 'SKIP' ? this.onload?.() : this.onerror?.()));
+        seen.push(v);
+        queueMicrotask(() => (v.includes('I1.jpg') ? this.onload?.() : this.onerror?.()));
       }
     }
     globalThis.Image = MockImage as unknown as typeof Image;
     try {
-      const kept = await filterLoadableShotCodes(['SKIP', 'I1', 'I2'], '/');
-      expect(kept).toEqual(['I1', 'I2']);
+      const r = await probeTrailerBeeld('I1', '/');
+      expect(r.status).toBe('ok');
+      expect(seen[0]).toContain('I1.jpg');
+      expect(seen.some((u) => u.includes('I1.webp'))).toBe(false);
     } finally {
       globalThis.Image = orig;
     }
