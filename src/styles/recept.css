@@ -1541,7 +1541,70 @@ select:focus-visible {
   font-size: 14px;
   color: var(--soft);
 }
-.tussen-tafelvraag .lab {
+.tussen-plaats-kop {
+  margin: 0 0 8px;
+}
+.tussen-dynamisch-regel {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.tussen-aankondiging {
+  margin: 0 0 1em;
+  font-size: 14px;
+  color: var(--soft);
+}
+.invul-blok.q {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.invul-blok .tag {
+  flex: 0 0 auto;
+}
+.invul-blok-inhoud {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.invul-vraag-tekst {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 500;
+  width: 100%;
+}
+.invul-blok .lab {
+  display: block;
+  margin-top: 4px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.invul-veld {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-height: 4.5em;
+  box-sizing: border-box;
+}
+.invul-veld:focus {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+@media (min-width: 601px) {
+  .invul-blok.q {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .invul-blok-inhoud {
+    flex: 1 1 60%;
+    min-width: 60%;
+  }
+  .invul-blok .tag {
+    margin-right: 12px;
+    margin-top: 2px;
+  }
+}
+.tussen-tafelvraag .lab,
+.rodedraad-vraag .lab {
   margin-top: 12px;
 }
 .rodedraad-deel .rodedraad-keuzes {

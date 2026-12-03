@@ -76,16 +76,16 @@ export function RodeDraadPhase({ state, dispatch }: { state: GameUiState; dispat
       ) : null}
 
       {RODE_DRAAD_VRAGEN.map((vraag, index) => (
-        <div className="q rodedraad-vraag" key={vraag.slice(0, 48)}>
+        <div className="q rodedraad-vraag invul-blok" key={vraag.slice(0, 48)}>
           <span className="tag">VRAAG</span>
-          <p>{vraag}</p>
-          <label className="lab" htmlFor={`rodedraad-antwoord-${index}`}>
-            Jullie antwoord (mag leeg blijven)
-          </label>
-          <textarea
+          <div className="invul-blok-inhoud">
+            <p className="invul-vraag-tekst">{vraag}</p>
+            <label className="lab" htmlFor={`rodedraad-antwoord-${index}`}>
+              Jullie antwoord (mag leeg blijven)
+            </label>
+            <textarea
             id={`rodedraad-antwoord-${index}`}
-            className="inp inp-compact intro-eigen-tekst"
-            style={{ maxWidth: 360, width: '100%' }}
+            className="inp inp-compact intro-eigen-tekst invul-veld"
             rows={3}
             maxLength={fieldMaxLength(RODE_DRAAD_MAX, antwoorden[index] ?? '')}
             value={antwoorden[index] ?? ''}
@@ -94,6 +94,7 @@ export function RodeDraadPhase({ state, dispatch }: { state: GameUiState; dispat
               dispatch({ type: 'SET_RODE_DRAAD_ANTWOORD', index, value: e.target.value })
             }
           />
+          </div>
         </div>
       ))}
 
