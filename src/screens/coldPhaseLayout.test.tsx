@@ -130,6 +130,19 @@ describe('openingsscène — indeling A1', () => {
     expect(c.querySelector('.onderstroom-kantlijn')).not.toBeNull();
   });
 
+  it('geen zichtbare kop Achter de schermen / Onder tafel; wel sr-only h2', () => {
+    const state = sceneState(1, 1);
+    state.rounds[1].coldSub = 4;
+    const c = render(state);
+    expect(c.querySelector('.cold-onder-tafel-kop')).toBeNull();
+    expect(c.querySelector('.cold-onder-tafel h2.sr-only')?.textContent).toBe('Achter de schermen');
+    expect(c.querySelector('.cold-onder-tafel')?.getAttribute('aria-label')).toBe(
+      'Achter de schermen',
+    );
+    const html = c.innerHTML;
+    expect(html).not.toMatch(/class="cold-onder-tafel-kop"/);
+  });
+
   it('(d) A4 ronde 1: Onder tafel met app-berichten in volgorde', () => {
     expect(EPISODE_CONTENT[4].onderstroomActief).toBe(true);
     const state = sceneState(4, 1);

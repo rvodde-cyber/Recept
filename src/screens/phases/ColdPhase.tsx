@@ -281,7 +281,7 @@ export function ColdPhase({
         </section>
         {showOnderTafel ? (
           <section className="cold-block cold-onder-tafel" aria-label="Achter de schermen">
-            <h2 className="cold-onder-tafel-kop">Achter de schermen</h2>
+            <h2 className="sr-only">Achter de schermen</h2>
             <div className="cold-onder-tafel-berichten">
               {onderstroomStack.map((item, idx) => {
                 const isLast =
