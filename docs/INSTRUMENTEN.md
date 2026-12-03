@@ -1,0 +1,85 @@
+# Tijdperk-instrumenten (weergave)
+
+Laatste update: **3 december 2026** — budget in geld (onderdeel G).
+
+## Doel
+
+Eén componentfamilie voor de vier meters in **interventie-delen** (A1, A2, A3, A5). Alleen UI: `compute`, budgetmotor, golden en A4 blijven ongewijzigd.
+
+## Gegevensmodel
+
+`InstrumentMeting` (`src/components/instrument/types.ts`):
+
+| Veld | Bron |
+| --- | --- |
+| `huidig` | `state.results[round]` of startwaarden 50 / 70 / 3% / 4% |
+| `vorig` | resultaat ronde 1 of startwaarden |
+| `kas` | motor-punten uit `bcalc(…).left` (weergave via `formatBedrag`) |
+| `heeftResultaat` | of `results[round]` bestaat |
+
+Verschilregels: drempel 1 (index), 0,1 (percentages); verzuim/verloop: dalen = gunstig; pijl + tekst + `sr-only` “beter/slechter”.
+
+### Muntregel en `PUNT_WAARDE`
+
+In het spel is **één gulden gelijk aan één euro**, en elk budget is een **veelvoud van duizend**. De motor rekent intern in punten; er is **geen wisselkoers**.
+
+| Constante | Waarde | Betekenis |
+| --- | --- | --- |
+| `PUNT_WAARDE` | `1000` | 1 motor-punt = **1.000** gulden (1984, 1996) of **1.000** euro (2009+) |
+
+Centrale functie: **`formatBedrag(punten, periodKey, variant?)`** in `src/lib/formatBedrag.ts`.
+
+| Periode | Standaard (tekst) | Kasboek (A1-header, A1-kasregel) |
+| --- | --- | --- |
+| 1984, 1996 | `8.000 gulden` | **`In kas: f 8.000,–`** (kasboek 1984 mag de streep) |
+| 2009, 2026, 2036 | `€ 8.000` | **`In kas: € 8.000`** |
+
+Voorbeelden bij budget 8 punten en kosten €/€€/€€€ (3 / 5 / 6 punten in de motor):
+
+- Rondebudget: **`f 8.000,–`** of **`€ 8.000`**
+- Kaart €: **`f 3.000,–`** / **`€ 3.000`**
+- Kaart €€: **`f 5.000,–`** / **`€ 5.000`**
+- Kaart €€€: **`f 6.000,–`** / **`€ 6.000`**
+- HUD: **`Budget ronde 1: f 8.000,–`** (interventie, één regel)
+
+Toegankelijk: `formatBedragToegankelijk` → `8.000 gulden` / `8.000 euro`.
+
+De euro in de echte wereld kwam in 2002; tussen A2 en A3 zit de **symbolische** overgang in het spel. Zo blijven budgetrest en kaartkosten vergelijkbaar tussen de delen.
+
+## Router
+
+`TijdperkInstrument` kiest op `meta.periodKey` / aflevering:
+
+| Periode | Instrument |
+| --- | --- |
+| 1984 (A1) | `KasboekInstrument` |
+| overig interventie | `StandaardInstrument` (2×2 tegels) |
+
+Props: `stand: 'live' | 'ronde'`, optioneel `compact` (mobiel).
+
+## Integratie
+
+- **Live:** `GameShell` — zijkolom (breed) of compact boven `main` (`max-width: 1100px`).
+- **Ronde:** `UitkomstPhase` — vervangt oude METERS-zin.
+- **A4:** `DashboardColumn` met ringen ongewijzigd.
+
+## Nieuw instrument toevoegen
+
+1. Component in `src/components/instrument/`.
+2. Branch in `TijdperkInstrument.tsx`.
+3. CSS onder `/* Tijdperk-instrument */` in `recept.css` + periode-variabelen via `PeriodThemeScope`.
+4. Tests in `instrument.test.tsx`.
+
+## Concept — vijf tijdperken
+
+| Jaar | Widgets (data) | Status fase 1 |
+| --- | --- | --- |
+| 1984 | kasboek | **KasboekInstrument** |
+| 1996 | terminal, meters | Standaard |
+| 2009 | spreadsheet | Standaard |
+| 2026 | controlekamer (A4 ringen) | n.v.t. interventie |
+| 2036 | holding | Standaard |
+
+Kantlijn Lies: `data/instrument/kasboek.ts` (goedkeuring Richard).
+
+Zie ook `docs/MUNTREGEL-VOORSTEL.md` en speluitleg sectie **Budget** in `content/uitleg.ts`.
