@@ -10,24 +10,23 @@ import type { EpisodeId } from '../data/episodes/meta';
 import type { TerugblikExportEntry } from '../src/game/terugblik/types';
 
 /**
- * Screenshot-/demoseed: per deel twee kaarten per ronde.
- * Patronen via `computeTerugblikDeel` (A1–A3/A5: resultaat of evenwicht; A4 ook mens).
+ * Screenshot-/demoseed: per deel twee kaarten per ronde (patroon via `computeTerugblikDeel`, hoofdkant 5d).
  */
 export const RODE_DRAAD_KAARTEN: Record<EpisodeId, { r1: string[]; r2: string[] }> = {
-  1: { r1: ['a1-1-3', 'a1-1-4'], r2: ['a1-2-3', 'a1-2-4'] },
-  2: { r1: ['a2-1-3', 'a2-1-4'], r2: ['a2-2-1', 'a2-2-4'] },
-  3: { r1: ['a3-1-1', 'a3-1-2'], r2: ['a3-2-2', 'a3-2-4'] },
+  1: { r1: ['a1-1-2', 'a1-1-3'], r2: ['a1-2-1', 'a1-2-4'] },
+  2: { r1: ['a2-1-1', 'a2-1-3'], r2: ['a2-2-1', 'a2-2-4'] },
+  3: { r1: ['a3-1-1', 'a3-1-3'], r2: ['a3-2-2', 'a3-2-4'] },
   4: { r1: ['D', 'E'], r2: ['F', 'H'] },
-  5: { r1: ['a5-1-3', 'a5-1-4'], r2: ['a5-2-3', 'a5-2-4'] },
+  5: { r1: ['a5-1-1', 'a5-1-2'], r2: ['a5-2-1', 'a5-2-2'] },
 };
 
-/** Afwijkende kant per deel (controle in `--check`, niet tegen motor forceren). */
+/** Verwacht patroon per deel (--check). Vijf delen: mens, regels, resultaat, mens, evenwicht. */
 const GEWENSTE_KANT: Record<EpisodeId, string> = {
-  1: 'evenwicht',
+  1: 'mens',
   2: 'regels',
   3: 'resultaat',
   4: 'mens',
-  5: 'mens',
+  5: 'evenwicht',
 };
 
 export function buildTerugblikGeschiedenisVoorDelen(episodes: EpisodeId[]): TerugblikExportEntry[] {
