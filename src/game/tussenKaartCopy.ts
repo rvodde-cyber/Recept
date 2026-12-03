@@ -8,6 +8,11 @@ type RoundUiSlice = {
   bud: Record<string, number>;
 };
 
+/** Vaste regel onder EINDE VAN RONDE * (niet op eind-van-deel-kaarten). */
+export function tussenRondeKlaarZin(episode: EpisodeId, round: 1 | 2): string {
+  return `Jullie hebben ronde ${round} van deel ${episode} uitgespeeld.`;
+}
+
 /** Teksten op de tussenkaart na ronde 1 (dynamische slotlijn + eventuele vaste privé-aankondiging). */
 export function tussenKaartTeasers(
   episode: EpisodeId,

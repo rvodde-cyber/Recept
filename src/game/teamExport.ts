@@ -126,7 +126,7 @@ export function buildTeamExport(state: GameUiState): TeamExport {
   if (tussenVragen.length && tussenAntwoorden.some((a) => a.trim())) {
     teamAntwoorden.tussen = {
       round: 1,
-      vragen: tussenVragen,
+      vragen: [...tussenVragen],
       antwoorden: tussenAntwoorden.map((a) => a.trim()),
     };
   }

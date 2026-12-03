@@ -1536,6 +1536,14 @@ select:focus-visible {
   padding: 0;
   min-width: 0;
 }
+.tussen-ronde-klaar {
+  margin: 0 0 1em;
+  font-size: 14px;
+  color: var(--soft);
+}
+.tussen-tafelvraag .lab {
+  margin-top: 12px;
+}
 .argument-teller {
   margin-top: 4px;
 }

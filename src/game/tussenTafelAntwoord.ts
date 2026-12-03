@@ -5,7 +5,7 @@ import { INTRO_EIGEN_MAX } from './introAntwoord';
 
 export { INTRO_EIGEN_MAX as TUSSEN_TAFEL_MAX };
 
-export function tussenTafelVragen(episode: EpisodeId): string[] {
+export function tussenTafelVragen(episode: EpisodeId): readonly string[] {
   return episodeContent(episode).tussenKaart?.tafelvragen ?? [];
 }
 
