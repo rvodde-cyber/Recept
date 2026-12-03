@@ -130,14 +130,14 @@ export const UITLEG_BODY: Record<UitlegSectionId, UitlegBody> = {
     paragraphs: [
       "Jullie spelen de jongere zus van Harrie van Gorp. Harrie begon in de schuur in Berkel-Enschot met worstenbroodjes. Jullie hebben veel zeggenschap, maar werken op de achtergrond. Jullie zijn er niet bij op feestjes, niet op de foto's en niet bij het gekibbel. Elk team kiest zelf haar naam.",
       'Van Gorp groeit mee met de tijd: eerst een schuur met een handvol mensen, dan een werkplaats, een bv met drie vestigingen, een dronefabriek en uiteindelijk een groep met een investeerder. Elk deel speelt in een ander jaar. Het bedrijf verandert, de mensen veranderen, en de vragen worden groter.',
-      'Het MT vergadert. Jullie beslissen. Harrie, Lies, Gerrit en de anderen geven advies, werken tegen of zwijgen. Bij de notaris is vastgelegd dat jullie het laatste woord hebben over het budget: 8 punten per ronde. Verder reikt jullie macht niet. Er is geen eindcijfer waar jullie naar jagen. Het gaat erom dat jullie merken wat jullie keuzes met mensen en met het bedrijf doen.',
+      'Het MT vergadert. Jullie beslissen. Harrie, Lies, Gerrit en de anderen geven advies, werken tegen of zwijgen. Bij de notaris is vastgelegd dat jullie het laatste woord hebben over het budget: een vast bedrag per ronde, in geld van dat jaar. Verder reikt jullie macht niet. Er is geen eindcijfer waar jullie naar jagen. Het gaat erom dat jullie merken wat jullie keuzes met mensen en met het bedrijf doen.',
     ],
   },
   stappen: {
     paragraphs: [
       'Een deel (aflevering) heeft twee rondes. In elke ronde doen jullie dezelfde zes stappen.',
       'In ronde 2 komt er vóór de uitkomst een privébericht aan jullie. Dat is een persoonlijk dilemma dat los staat van de rest. Daarover beslist ieder voor zich, met een korte reden.',
-      'Als jullie op "Einde van dit deel" drukken, volgt een slotscène. Daarna komt een pauzekaart met tafelvragen en een voorspelling. Neem daar even de tijd voor.',
+      'Aan het eind van ronde 1 druk je op "Einde van ronde 1". Dan volgt een korte slotscène en daarna een tafelvraag; van daar ga je door naar ronde 2. Aan het eind van ronde 2 druk je op "Einde van dit deel". Dan volgt de slotscène van het hele deel, daarna een korte terugblik (tenzij de docent die uitzet), en vervolgens de pauzekaart met tafelvragen en een voorspelling. Neem daar even de tijd voor.',
     ],
     overrideA4: [
       'In deel 4 komen vijf kaarten in plaats van vier; jullie kiezen er nog steeds twee. De gesprekskaart in ronde 1 staat in de demo uit.',
@@ -162,10 +162,11 @@ export const UITLEG_BODY: Record<UitlegSectionId, UitlegBody> = {
   },
   budget: {
     paragraphs: [
-      "Jullie hebben per ronde een budget in punten. Elke kaart kost iets: € kost 3 punten, €€ kost 5 punten en €€€ kost 6 punten. Jullie hebben 8 punten per ronde. Dus € en €€ samen mag (8), maar twee keer €€ (10) niet. Het budget wordt getoond in de munt van de tijd: guldens in 1984 en 1996, euro's vanaf 2009. De punten blijven overal hetzelfde. Wat jullie overhouden, telt mee als budgetrest.",
+      "In het spel is één gulden gelijk aan één euro, en elk budget is een veelvoud van duizend. Zo blijven de bedragen vergelijkbaar tussen de delen.",
+      "Jullie hebben per ronde een budget in geld. Elke kaart kost iets: € kost f 3.000,– (of € 3.000), €€ kost f 5.000,– (of € 5.000) en €€€ kost f 6.000,– (of € 6.000). In ronde 1 is het budget meestal f 8.000,– of € 8.000. Dus € en €€ samen mag, maar twee keer €€ meestal niet. Het budget wordt getoond in de munt van de tijd: guldens in 1984 en 1996, euro's vanaf 2009. Wat jullie overhouden, telt mee als budgetrest.",
     ],
     overrideA4: [
-      "In deel 4 werkt het anders: jullie verdelen een begroting in euro's over vaste posten én kiezen twee maatregelen uit vijf kaarten. Er is geen puntensysteem van acht punten; het dashboard toont wat er overblijft in euro's.",
+      "In deel 4 werkt het anders: jullie verdelen een begroting in euro's over vaste posten én kiezen twee maatregelen uit vijf kaarten. Het dashboard toont wat er overblijft in euro's.",
     ],
   },
   meters: {

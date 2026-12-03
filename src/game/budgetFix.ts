@@ -1,9 +1,9 @@
 import { episodeContent } from '@data/episodes/content';
+import { episodeMeta } from '@data/episodes/meta';
 import { usesInterventieMotor } from '@data/episodes/motor';
 import { roundDefFor } from './roundSource';
 import { budgetOf, budgetOfDef } from '@engine/helpers';
-import { kostEur } from '../lib/format';
-import { eur } from '../lib/format';
+import { formatBedrag, kostEur, muntIsGulden, eur } from '../lib/format';
 import { bcalc, engineContext } from './budgetUi';
 import type { GameUiState } from './uiTypes';
 
@@ -21,8 +21,10 @@ export function budgetBlockMessage(state: GameUiState): string | null {
   const b = bcalc(state, R, engineContext(state));
   if (b.left >= 0) return null;
   if (usesInterventieMotor(state.episode)) {
+    const periodKey = episodeMeta(state.episode).periodKey;
+    const variant = muntIsGulden(periodKey) ? 'kasboek' : 'standaard';
     const cap = roundDefFor(state).budget;
-    return `Nog nodig: jullie zitten ${-b.left} punt${-b.left === 1 ? '' : 'en'} boven het budget van ${cap}.`;
+    return `Nog nodig: jullie zitten ${formatBedrag(-b.left, periodKey, variant)} boven het budget van ${formatBedrag(cap, periodKey, variant)}.`;
   }
   return `Nog nodig: pas de begroting aan: je zit ${eur(-b.left)} boven het budget`;
 }

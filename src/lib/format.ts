@@ -1,3 +1,14 @@
+import { formatBedrag as formatBedragPeriode } from './formatBedrag';
+
+export {
+  formatBedrag,
+  formatBedragToegankelijk,
+  bedragUitPunten,
+  PUNT_WAARDE,
+  muntIsGulden,
+  type FormatBedragVariant,
+} from './formatBedrag';
+
 export function eur(x: number): string {
   const n = Math.round(Math.abs(x));
   const t = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -12,9 +23,10 @@ export function kostEur(kosten: number): number {
   return kosten * 50000;
 }
 
+/** @deprecated Gebruik `formatBedrag`. */
 export function budgetPuntenLabel(punten: number, munt: 'gulden' | 'euro'): string {
-  const eenheid = munt === 'gulden' ? 'gulden' : 'euro';
-  return `${punten} ${eenheid} (punten)`;
+  const periodKey = munt === 'gulden' ? '1996' : '2009';
+  return `${formatBedragPeriode(punten, periodKey)} (punten)`;
 }
 
 export function pad2(n: number): string {

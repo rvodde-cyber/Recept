@@ -70,7 +70,7 @@ describe('spelersteksten', () => {
     expect(introOpdrachtKern('')).toContain('Jullie zijn de jongere zus van Harrie');
     expect(introOpdrachtKern('')).not.toContain('Jullie zijn ,');
     expect(introOpdrachtKern('Annelies')).toBe(
-      'Jullie zijn Annelies, de jongere zus van Harrie. Jullie werken op de achtergrond, maar hebben het laatste woord over het budget. Per ronde onderzoeken jullie eerst wat er speelt. Daarna kiezen jullie twee interventies binnen jullie budgetpunten en schrijven jullie op waarom.',
+      'Jullie zijn Annelies, de jongere zus van Harrie. Jullie werken op de achtergrond, maar hebben het laatste woord over het budget. Per ronde onderzoeken jullie eerst wat er speelt. Daarna kiezen jullie twee interventies binnen jullie budget en schrijven jullie op waarom.',
     );
   });
 });

@@ -129,8 +129,8 @@ function buildRound(ronde: 1 | 2): RoundDefinition {
       [
         '!',
         ronde === 1
-          ? 'Kies twee interventies binnen acht punten'
-          : 'Kies twee interventies binnen negen punten',
+          ? 'Kies twee interventies binnen jullie budget'
+          : 'Kies twee interventies binnen jullie budget',
       ],
     ] as RoundDefinition['ticker'],
   };

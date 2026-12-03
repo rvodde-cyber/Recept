@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { episodeContent } from '@data/episodes/content';
 import type { EpisodeContent } from '@data/episodes/content';
+import { episodeMeta } from '@data/episodes/meta';
 import {
   INTRO_SKELET_DISCLAIMER,
   introBeslistijdZin,
@@ -8,6 +9,7 @@ import {
   introOpdrachtKern,
 } from '@data/episodes/introUiCopy';
 import { budgetVoorRonde } from '@data/interventies/vertaaltabel';
+import { formatBedrag } from '../../src/lib/formatBedrag';
 import * as motor from '@data/episodes/motor';
 
 /** Alleen voor test: skeleton-motor om disclaimer/ carry-gedrag te blijven vastleggen. */
@@ -21,36 +23,40 @@ describe('introUiCopy', () => {
     vi.restoreAllMocks();
   });
 
-  it('(a) A1 interventie: budgetpunten, geen mln/conceptskelet', () => {
+  it('(a) A1 interventie: budget in geld, geen mln/conceptskelet', () => {
     const c = episodeContent(1);
     const lines = introCarryLines(c, 1, 1, 'Marja');
     const text = lines.join(' ');
+    const bedrag = formatBedrag(budgetVoorRonde(1, 1), episodeMeta(1).periodKey, 'kasboek');
     expect(text).toContain('Jullie zijn Marja');
     expect(text).toContain('schrijven jullie op waarom');
-    expect(text).toContain('budgetpunten');
-    expect(text).toContain(`${budgetVoorRonde(1, 1)} punten`);
+    expect(text).toContain('binnen jullie budget');
+    expect(text).toContain(`Jullie budget deze ronde: ${bedrag}.`);
+    expect(text).not.toMatch(/\bpunten\b/i);
     expect(text).toContain('ongeveer tien minuten');
     expect(text.toLowerCase()).not.toContain('conceptskelet');
     expect(text).not.toMatch(/mln/i);
     expect(text.toLowerCase()).not.toContain('managementteam');
   });
 
-  it('A2 interventie: budgetpunten, geen mln', () => {
+  it('A2 interventie: budget in geld, geen mln', () => {
     const c = episodeContent(2);
     const lines = introCarryLines(c, 2, 1, '');
     const text = lines.join(' ');
-    expect(text).toContain('budgetpunten');
-    expect(text).toContain(`${budgetVoorRonde(2, 1)} punten`);
+    const bedrag = formatBedrag(budgetVoorRonde(2, 1), episodeMeta(2).periodKey, 'kasboek');
+    expect(text).toContain(`Jullie budget deze ronde: ${bedrag}.`);
+    expect(text).not.toMatch(/\bpunten\b/i);
     expect(text).toContain('ongeveer tien minuten');
     expect(text).not.toMatch(/mln/i);
   });
 
-  it('A5 interventie: budgetpunten en timer (geen houtskoolschets-disclaimer)', () => {
+  it('A5 interventie: budget in euro en timer (geen houtskoolschets-disclaimer)', () => {
     const c = episodeContent(5);
     const lines = introCarryLines(c, 5, 1, '');
     const text = lines.join(' ');
-    expect(text).toContain('budgetpunten');
-    expect(text).toContain(`${budgetVoorRonde(5, 1)} punten`);
+    const bedrag = formatBedrag(budgetVoorRonde(5, 1), episodeMeta(5).periodKey, 'kasboek');
+    expect(text).toContain(`Jullie budget deze ronde: ${bedrag}.`);
+    expect(text).not.toMatch(/\bpunten\b/i);
     expect(text).toContain('ongeveer tien minuten');
     expect(text).not.toContain(INTRO_SKELET_DISCLAIMER);
     expect(text).not.toMatch(/mln/i);
@@ -73,12 +79,13 @@ describe('introUiCopy', () => {
     expect(text).not.toMatch(/mln/i);
   });
 
-  it('A3 interventie: budgetpunten + tien minuten, geen conceptskelet', () => {
+  it('A3 interventie: budget in euro + tien minuten, geen conceptskelet', () => {
     const c = episodeContent(3);
     const lines = introCarryLines(c, 3, 1, '');
     const text = lines.join(' ');
-    expect(text).toContain('budgetpunten');
-    expect(text).toContain(`${budgetVoorRonde(3, 1)} punten`);
+    const bedrag = formatBedrag(budgetVoorRonde(3, 1), episodeMeta(3).periodKey, 'kasboek');
+    expect(text).toContain(`Jullie budget deze ronde: ${bedrag}.`);
+    expect(text).not.toMatch(/\bpunten\b/i);
     expect(text).toContain('ongeveer tien minuten');
     expect(text.toLowerCase()).not.toContain('conceptskelet');
     expect(text).not.toContain(INTRO_SKELET_DISCLAIMER);

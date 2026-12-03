@@ -1,7 +1,8 @@
+import { formatBedrag } from '../../src/lib/formatBedrag';
 import { budgetVoorRonde } from '../interventies/vertaaltabel';
 import { episodeContent } from './content';
 import type { EpisodeContent } from './content';
-import type { EpisodeId } from './meta';
+import { episodeMeta, type EpisodeId } from './meta';
 import { usesBeslistijdTimer } from './motor';
 
 export const INTRO_SKELET_DISCLAIMER =
@@ -14,7 +15,7 @@ export function introOpdrachtKern(playerName: string): string {
     trimmed.length >= 2
       ? `Jullie zijn ${trimmed}, de jongere zus van Harrie.`
       : 'Jullie zijn de jongere zus van Harrie.';
-  return `${who} Jullie werken op de achtergrond, maar hebben het laatste woord over het budget. Per ronde onderzoeken jullie eerst wat er speelt. Daarna kiezen jullie twee interventies binnen jullie budgetpunten en schrijven jullie op waarom.`;
+  return `${who} Jullie werken op de achtergrond, maar hebben het laatste woord over het budget. Per ronde onderzoeken jullie eerst wat er speelt. Daarna kiezen jullie twee interventies binnen jullie budget en schrijven jullie op waarom.`;
 }
 
 /** Zin over beslistijd of rustig tempo — afgeleid uit register (timer op interventie + A4). */
@@ -38,7 +39,12 @@ export function introCarryLines(
   switch (content.motorKind) {
     case 'interventie': {
       const punten = budgetVoorRonde(episode as Exclude<EpisodeId, 4>, round);
-      return [kern, `Jullie budget deze ronde: ${punten} punten.`, introBeslistijdZin(episode)];
+      const { periodKey } = episodeMeta(episode);
+      return [
+        kern,
+        `Jullie budget deze ronde: ${formatBedrag(punten, periodKey, 'kasboek')}.`,
+        introBeslistijdZin(episode),
+      ];
     }
     case 'a4':
       if (round === 2) {
