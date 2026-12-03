@@ -9,6 +9,7 @@ import {
   introOpdrachtKern,
 } from '@data/episodes/introUiCopy';
 import { budgetVoorRonde } from '@data/interventies/vertaaltabel';
+import { MUNTREGEL_ZIN } from '@content/muntregel';
 import { formatBedrag } from '../../src/lib/formatBedrag';
 import * as motor from '@data/episodes/motor';
 
@@ -90,6 +91,7 @@ describe('introUiCopy', () => {
     expect(text.toLowerCase()).not.toContain('conceptskelet');
     expect(text).not.toContain(INTRO_SKELET_DISCLAIMER);
     expect(text).not.toMatch(/mln/i);
+    expect(text).toContain(MUNTREGEL_ZIN);
   });
 
   it('(c) A4 carry: zelfde kern + tien minuten', () => {

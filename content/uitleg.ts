@@ -1,4 +1,5 @@
 import { EPISODES, type EpisodeId } from '@data/episodes/meta';
+import { MUNTREGEL_ZIN } from './muntregel';
 import {
   ARGUMENT_MAX,
   TEGENARGUMENT_MAX,
@@ -162,8 +163,8 @@ export const UITLEG_BODY: Record<UitlegSectionId, UitlegBody> = {
   },
   budget: {
     paragraphs: [
-      "In het spel is één gulden gelijk aan één euro, en elk budget is een veelvoud van duizend. Zo blijven de bedragen vergelijkbaar tussen de delen.",
-      "Jullie hebben per ronde een budget in geld. Elke kaart kost iets: € kost f 3.000,– (of € 3.000), €€ kost f 5.000,– (of € 5.000) en €€€ kost f 6.000,– (of € 6.000). In ronde 1 is het budget meestal f 8.000,– of € 8.000. Dus € en €€ samen mag, maar twee keer €€ meestal niet. Het budget wordt getoond in de munt van de tijd: guldens in 1984 en 1996, euro's vanaf 2009. Wat jullie overhouden, telt mee als budgetrest.",
+      MUNTREGEL_ZIN,
+      "Jullie hebben per ronde een budget in geld. Elke kaart kost iets: € kost f 300.000,– (of € 300.000), €€ kost f 500.000,– (of € 500.000) en €€€ kost f 600.000,– (of € 600.000). In ronde 1 is het budget meestal f 800.000,– of € 800.000. Dus € en €€ samen mag, maar twee keer €€ meestal niet. Het budget wordt getoond in de munt van de tijd: guldens in 1984 en 1996, euro's vanaf 2009. Wat jullie overhouden, telt mee als budgetrest.",
     ],
     overrideA4: [
       "In deel 4 werkt het anders: jullie verdelen een begroting in euro's over vaste posten én kiezen twee maatregelen uit vijf kaarten. Het dashboard toont wat er overblijft in euro's.",

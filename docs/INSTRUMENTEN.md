@@ -21,28 +21,28 @@ Verschilregels: drempel 1 (index), 0,1 (percentages); verzuim/verloop: dalen = g
 
 ### Muntregel en `PUNT_WAARDE`
 
-In het spel is **één gulden gelijk aan één euro**, en elk budget is een **veelvoud van duizend**. De motor rekent intern in punten; er is **geen wisselkoers**.
+In het spel is **één gulden gelijk aan één euro**, en elk budget is een **veelvoud van honderdduizend**. De motor rekent intern in punten; er is **geen wisselkoers**.
 
 | Constante | Waarde | Betekenis |
 | --- | --- | --- |
-| `PUNT_WAARDE` | `1000` | 1 motor-punt = **1.000** gulden (1984, 1996) of **1.000** euro (2009+) |
+| `PUNT_WAARDE` | `100000` | 1 motor-punt = **100.000** gulden (1984, 1996) of **100.000** euro (2009+) |
 
 Centrale functie: **`formatBedrag(punten, periodKey, variant?)`** in `src/lib/formatBedrag.ts`.
 
 | Periode | Standaard (tekst) | Kasboek (A1-header, A1-kasregel) |
 | --- | --- | --- |
-| 1984, 1996 | `8.000 gulden` | **`In kas: f 8.000,–`** (kasboek 1984 mag de streep) |
-| 2009, 2026, 2036 | `€ 8.000` | **`In kas: € 8.000`** |
+| 1984, 1996 | `800.000 gulden` | **`In kas: f 800.000,–`** (kasboek 1984 mag de streep) |
+| 2009, 2026, 2036 | `€ 800.000` | **`In kas: € 800.000`** |
 
 Voorbeelden bij budget 8 punten en kosten €/€€/€€€ (3 / 5 / 6 punten in de motor):
 
-- Rondebudget: **`f 8.000,–`** of **`€ 8.000`**
-- Kaart €: **`f 3.000,–`** / **`€ 3.000`**
-- Kaart €€: **`f 5.000,–`** / **`€ 5.000`**
-- Kaart €€€: **`f 6.000,–`** / **`€ 6.000`**
-- HUD: **`Budget ronde 1: f 8.000,–`** (interventie, één regel)
+- Rondebudget: **`f 800.000,–`** of **`€ 800.000`**
+- Kaart €: **`f 300.000,–`** / **`€ 300.000`**
+- Kaart €€: **`f 500.000,–`** / **`€ 500.000`**
+- Kaart €€€: **`f 600.000,–`** / **`€ 600.000`**
+- HUD: **`Budget ronde 1: f 800.000,–`** (interventie, één regel)
 
-Toegankelijk: `formatBedragToegankelijk` → `8.000 gulden` / `8.000 euro`.
+Toegankelijk: `formatBedragToegankelijk` → `800.000 gulden` / `800.000 euro`.
 
 De euro in de echte wereld kwam in 2002; tussen A2 en A3 zit de **symbolische** overgang in het spel. Zo blijven budgetrest en kaartkosten vergelijkbaar tussen de delen.
 

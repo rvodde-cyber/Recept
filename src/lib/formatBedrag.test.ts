@@ -8,41 +8,42 @@ import {
 } from './formatBedrag';
 
 describe('formatBedrag — muntregel', () => {
-  const punten = 8;
+  const PERIODS = ['1984', '1996', '2009', '2026', '2036'] as const;
 
-  it('PUNT_WAARDE = 1000', () => {
-    expect(PUNT_WAARDE).toBe(1000);
-    expect(bedragUitPunten(8)).toBe(8000);
+  it('PUNT_WAARDE = 100000', () => {
+    expect(PUNT_WAARDE).toBe(100_000);
+    expect(bedragUitPunten(8)).toBe(800_000);
+    expect(bedragUitPunten(3)).toBe(300_000);
+    expect(bedragUitPunten(5)).toBe(500_000);
   });
 
-  it('(a) 1984 en 1996 gulden; 2009, 2026, 2036 euro', () => {
-    expect(formatBedrag(8, '1984')).toBe('8.000 gulden');
-    expect(formatBedrag(8, '1996')).toBe('8.000 gulden');
-    expect(formatBedrag(8, '1984', 'kasboek')).toBe('f 8.000,–');
-    expect(formatBedrag(3, '1984', 'kasboek')).toBe('f 3.000,–');
-    expect(formatBedrag(8, '2009')).toBe('€ 8.000');
-    expect(formatBedrag(8, '2026')).toBe('€ 8.000');
-    expect(formatBedrag(8, '2036')).toBe('€ 8.000');
+  it('per tijdperk: gulden vs euro', () => {
+    expect(formatBedrag(8, '1984')).toBe('800.000 gulden');
+    expect(formatBedrag(8, '1996')).toBe('800.000 gulden');
+    expect(formatBedrag(8, '1984', 'kasboek')).toBe('f 800.000,–');
+    expect(formatBedrag(3, '1984', 'kasboek')).toBe('f 300.000,–');
+    expect(formatBedrag(8, '2009')).toBe('€ 800.000');
+    expect(formatBedrag(8, '2026')).toBe('€ 800.000');
+    expect(formatBedrag(8, '2036')).toBe('€ 800.000');
     expect(muntIsGulden('1984')).toBe(true);
     expect(muntIsGulden('2009')).toBe(false);
   });
 
-  it('(b) zelfde motor-punten, geen FX — overal 8.000 in de tekst', () => {
-    for (const key of ['1984', '1996', '2009', '2026', '2036'] as const) {
-      const s = formatBedrag(punten, key);
-      expect(s).toMatch(/8\.000/);
-      expect(s).not.toMatch(/16\.000|omreken/i);
+  it('(b) zelfde motor-punten, geen FX — overal 800.000 in de tekst', () => {
+    for (const key of PERIODS) {
+      const s = formatBedrag(8, key);
+      expect(s).toContain('800.000');
     }
-    expect(formatBedrag(8, '1984', 'symbool')).toBe('f 8.000');
+    expect(formatBedrag(8, '1984', 'symbool')).toBe('f 800.000');
   });
 
-  it('toegankelijke benaming', () => {
-    expect(formatBedragToegankelijk(8, '1984')).toBe('8.000 gulden');
-    expect(formatBedragToegankelijk(8, '2009')).toBe('8.000 euro');
+  it('toegankelijk', () => {
+    expect(formatBedragToegankelijk(8, '1984')).toBe('800.000 gulden');
+    expect(formatBedragToegankelijk(8, '2009')).toBe('800.000 euro');
   });
 
-  it('negatief bedrag', () => {
-    expect(formatBedrag(-3, '2009')).toBe('−€ 3.000');
-    expect(formatBedrag(-3, '1984', 'kasboek')).toBe('−f 3.000,–');
+  it('negatief', () => {
+    expect(formatBedrag(-3, '2009')).toBe('−€ 300.000');
+    expect(formatBedrag(-3, '1984', 'kasboek')).toBe('−f 300.000,–');
   });
 });

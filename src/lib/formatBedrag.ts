@@ -1,7 +1,7 @@
 import type { PeriodKey } from '../../themes/periods';
 
-/** Weergave: 1 budgetpunt in de motor = 1.000 gulden of 1.000 euro (Richard, 3 dec 2026). */
-export const PUNT_WAARDE = 1000;
+/** Weergave: 1 budgetpunt in de motor = 100.000 gulden of 100.000 euro (Richard, 3 dec 2026). */
+export const PUNT_WAARDE = 100_000;
 
 /** Gulden in 1984 en 1996; euro vanaf 2009 (1 gulden = 1 euro in het spel, geen FX). */
 export function muntIsGulden(periodKey: PeriodKey): boolean {

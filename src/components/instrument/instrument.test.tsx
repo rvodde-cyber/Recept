@@ -76,12 +76,12 @@ describe('instrument — weergave', () => {
     expect(info.richting).toBe('gelijk');
   });
 
-  it('(d2) A1 kasboek: In kas als f 8.000,–', () => {
+  it('(d2) A1 kasboek: In kas als f 800.000,–', () => {
     const state = freshEpisode(1);
     state.phase = 'onderzoek';
     const r = renderUi(<TijdperkInstrument state={state} stand="live" />);
     root = r.root;
-    expect(r.container.textContent).toContain('f 8.000,–');
+    expect(r.container.textContent).toContain('f 800.000,–');
   });
 
   it('(d) zonder resultaat start van dit deel', () => {

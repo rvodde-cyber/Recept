@@ -303,7 +303,7 @@ describe('Intro register en IntroPhase', () => {
     const t = r.container.textContent ?? '';
     expect(t.toLowerCase()).not.toContain('conceptskelet');
     expect(t).not.toMatch(/mln/i);
-    expect(t).toContain('Jullie budget deze ronde: f 8.000,–');
+    expect(t).toContain('Jullie budget deze ronde: f 800.000,–');
     expect(t).not.toMatch(/\b8 punten\b/i);
   });
 });

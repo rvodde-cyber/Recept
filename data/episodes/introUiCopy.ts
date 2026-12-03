@@ -1,3 +1,4 @@
+import { MUNTREGEL_ZIN } from '@content/muntregel';
 import { formatBedrag } from '../../src/lib/formatBedrag';
 import { budgetVoorRonde } from '../interventies/vertaaltabel';
 import { episodeContent } from './content';
@@ -40,11 +41,13 @@ export function introCarryLines(
     case 'interventie': {
       const punten = budgetVoorRonde(episode as Exclude<EpisodeId, 4>, round);
       const { periodKey } = episodeMeta(episode);
-      return [
+      const lines = [
         kern,
         `Jullie budget deze ronde: ${formatBedrag(punten, periodKey, 'kasboek')}.`,
         introBeslistijdZin(episode),
       ];
+      if (episode === 3) lines.splice(2, 0, MUNTREGEL_ZIN);
+      return lines;
     }
     case 'a4':
       if (round === 2) {
