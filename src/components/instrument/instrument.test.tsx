@@ -93,6 +93,27 @@ describe('instrument — weergave', () => {
     expect(r.container.textContent).toContain('start van dit deel');
   });
 
+  it('(d3) compact strip: vier kolommen, geen zichtbare “start van dit deel”, aria met toegankelijk', () => {
+    const state = freshEpisode(1);
+    state.phase = 'onderzoek';
+    const wrap = document.createElement('div');
+    wrap.className = 'instrument-mobile-slot';
+    document.body.appendChild(wrap);
+    const rootLocal = createRoot(wrap);
+    act(() => {
+      rootLocal.render(<TijdperkInstrument state={state} stand="live" compact />);
+    });
+    root = rootLocal;
+    const strip = wrap.querySelector('.instrument-diff__strip');
+    expect(strip?.textContent).toContain('start');
+    expect(strip?.textContent).not.toContain('start van dit deel');
+    expect(wrap.querySelectorAll('.instrument-compact-rij > li').length).toBe(4);
+    const group = wrap.querySelector('[role="group"][aria-label*="startwaarde"]');
+    expect(group).not.toBeNull();
+    rootLocal.unmount();
+    wrap.remove();
+  });
+
   it('(e) kasboek-opmerking banden 40, 60, 80', () => {
     expect(liesOpmerkingBetrokkenheid(39)).toContain('stil');
     expect(liesOpmerkingBetrokkenheid(40)).toContain('niet zoals');

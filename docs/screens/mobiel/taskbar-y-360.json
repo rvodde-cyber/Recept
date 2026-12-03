@@ -1,0 +1,14 @@
+{
+  "viewport": {
+    "width": 360,
+    "height": 740
+  },
+  "taskBottomY": {
+    "a1-onderzoek": 561,
+    "a1-besluit": 489,
+    "a1-leg-uit": 492,
+    "a2-onderzoek": 544,
+    "a2-besluit": 472,
+    "a2-leg-uit": 475
+  }
+}

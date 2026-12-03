@@ -57,6 +57,12 @@ De euro in de echte wereld kwam in 2002; tussen A2 en A3 zit de **symbolische** 
 
 Props: `stand: 'live' | 'ronde'`, optioneel `compact` (mobiel).
 
+### Compact op smalle schermen (≤480 px)
+
+In `instrument-mobile-slot`: één rij met vier meters, label klein boven waarde (min. 20 px), verschil als strip (`instrument-diff__strip`: kort *start* i.p.v. *start van dit deel*). `aria-label` houdt volledige toegankelijke tekst (o.a. „startwaarde van dit deel”). Kasboek-uiterlijk 1984 blijft via periode-CSS.
+
+**Doel TaskBar (stapkaart):** op 360×740 moet de onderrand van `.task` ≤ 700 px (`docs/screens/mobiel/taskbar-y-360.json`; test `engine/__tests__/taskbarY360.test.ts`). Meet na layout-wijziging met `npm run screens:mobiel`.
+
 ## Integratie
 
 - **Live:** `GameShell` — zijkolom (breed) of compact boven `main` (`max-width: 1100px`).

@@ -76,6 +76,26 @@ export function berekenVerschil(
   };
 }
 
+/** Compacte strip ≤480 px: kort zichtbaar, volledige tekst blijft in toegankelijk. */
+export function verschilStripZichtbaar(info: VerschilInfo): { line: string; sub?: string } {
+  if (info.zichtbaar === 'start van dit deel') {
+    return { line: 'start' };
+  }
+  if (info.zichtbaar.startsWith('≈ gelijk')) {
+    const sub = info.zichtbaar.replace(/^≈ gelijk\s+/, '');
+    return { line: '≈', sub };
+  }
+  const parts = info.zichtbaar.split(/\s+/);
+  const pijl = parts[0];
+  if (pijl !== '▲' && pijl !== '▼') return { line: info.zichtbaar };
+  const delta = parts[1] ?? '';
+  const rest = info.zichtbaar.slice(pijl.length + delta.length + 2).trim();
+  let sub = rest.replace(/^sinds\s+/, '');
+  if (sub === 'start van dit deel') sub = 'start';
+  if (sub === 'vorige ronde') sub = 'vorige ronde';
+  return { line: `${pijl} ${delta}`, sub: sub || undefined };
+}
+
 export function startVanDitDeelTekst(): VerschilInfo {
   return {
     richting: 'gelijk',

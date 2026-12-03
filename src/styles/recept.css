@@ -292,15 +292,16 @@ button, input { font: inherit; color: inherit; }
 .role[aria-pressed="true"] .s { color: var(--cyan); }
 
 /* Kaarten */
-.cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-gap: 8px; }
-.cardt { text-align: left; border: 1px solid var(--line); background: var(--panel-2); padding: 12px; min-height: 150px; cursor: pointer; width: 100%; position: relative; }
-.cardt .id { font-family: var(--data); font-size: 30px; line-height: 1; color: var(--soft); display: block; margin-bottom: 8px; }
+.cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-gap: 8px; align-items: start; }
+.cardt { text-align: left; border: 1px solid var(--line); background: var(--panel-2); padding: 12px; min-height: 150px; cursor: pointer; width: 100%; position: relative; display: flex; flex-direction: column; align-items: stretch; }
+.cardt .id { font-family: var(--data); font-size: 30px; line-height: 1; color: var(--soft); display: block; margin-bottom: 8px; min-height: 1.15em; flex-shrink: 0; }
 .cardt .t {
   font-weight: 600;
   display: block;
   font-size: 15px;
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  overflow-wrap: break-word;
+  hyphens: manual;
+  word-break: normal;
 }
 .cardt .id--keuze { font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
 .cardt .d { display: block; font-size: 13px; color: var(--soft); margin-top: 6px; }
@@ -1524,6 +1525,16 @@ select:focus-visible {
   line-height: 1.45;
   color: var(--soft);
   max-width: 48ch;
+}
+.intro-eigen-tekst {
+  max-width: 360px;
+  width: 100%;
+}
+.intro-keuze-field {
+  border: 0;
+  margin: 0 0 1em;
+  padding: 0;
+  min-width: 0;
 }
 .argument-teller {
   margin-top: 4px;
@@ -2775,8 +2786,13 @@ select:focus-visible {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px 10px;
 }
-.instrument-compact-rij--1col {
-  grid-template-columns: minmax(0, 1fr);
+.instrument-diff__strip { display: none; }
+.instrument-diff__strip-sub {
+  display: block;
+  font-size: 9px;
+  line-height: 1.15;
+  margin-top: 1px;
+  color: var(--period-muted, var(--soft));
 }
 .instrument--compact .instrument-compact-rij li {
   display: grid;
@@ -2899,6 +2915,62 @@ select:focus-visible {
   font-size: 18px;
   font-weight: 700;
   font-family: var(--font-data, var(--period-data-font));
+}
+@media (max-width: 480px) {
+  .hbud--interventie {
+    margin-right: 8px;
+    padding-right: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .instrument-mobile-slot .instrument-panel--mobiel {
+    padding: 6px 8px 4px;
+    margin-bottom: 6px;
+  }
+  .instrument-mobile-slot .instrument-ph {
+    display: none;
+  }
+  .instrument-mobile-slot .instrument--compact {
+    max-height: 72px;
+    overflow: hidden;
+  }
+  .instrument-mobile-slot .instrument--compact .instrument-compact-rij {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px 4px;
+  }
+  .instrument-mobile-slot .instrument--compact .instrument-compact-rij li {
+    padding: 2px 2px 3px;
+    border-width: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--period-accent, var(--line)) 25%, var(--line));
+    background: transparent;
+    text-align: center;
+  }
+  .instrument-mobile-slot .instrument-compact-label {
+    font-size: 8px;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+  .instrument-mobile-slot .instrument-compact-waarde {
+    font-size: clamp(20px, 5.5vw, 22px);
+    line-height: 1;
+  }
+  .instrument-mobile-slot .instrument-diff {
+    margin: 0;
+    font-size: 9px;
+    line-height: 1.1;
+  }
+  .instrument-mobile-slot .instrument-diff__full { display: none; }
+  .instrument-mobile-slot .instrument-diff__strip { display: block; }
+  .instrument-mobile-slot .instrument-kas {
+    margin: 3px 0 0;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (min-width: 481px) and (max-width: 1100px) {
+  .instrument-mobile-slot .instrument-diff__strip { display: none; }
 }
 @media (max-width: 1100px) {
   .instrument-mobile-slot { display: block; }

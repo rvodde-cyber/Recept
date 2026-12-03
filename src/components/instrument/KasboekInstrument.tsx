@@ -44,12 +44,12 @@ export function KasboekInstrument({
   if (compact) {
     return (
       <div className="instrument instrument--compact instrument--kasboek" data-stand={stand}>
-        <ul className="instrument-compact-rij instrument-compact-rij--1col">
+        <ul className="instrument-compact-rij">
           {RIJEN.map((rij) => {
             const h = rij.waarde(meting.huidig);
             const diff = diffVoor(meting, rij);
             return (
-              <li key={rij.kop} role="group" aria-label={`${rij.kop} ${rij.format(h)}`}>
+              <li key={rij.kop} role="group" aria-label={`${rij.kop} ${rij.format(h)}, ${diff.toegankelijk}`}>
                 <span className="instrument-compact-label">{rij.kop}</span>
                 <span className="instrument-compact-waarde instrument-value">{rij.format(h)}</span>
                 <VerschilRegel info={diff} />
