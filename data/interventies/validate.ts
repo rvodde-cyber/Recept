@@ -4,6 +4,7 @@ import {
   ECHO_BRON_DEMO_KAARTEN_IDS,
   interventiesBeschikbaarPerRonde,
   KEUZES_PER_RONDE,
+  KOSTEN_TOELICHTING_MAX_LEN,
 } from './types';
 
 const REQUIRED_STRING_KEYS: (keyof Interventie)[] = [
@@ -85,8 +86,20 @@ export function studentZietVerborgenMeter(_i: Interventie, docent: boolean): boo
   return false;
 }
 
+export function assertKostenToelichtingLengte(items: Interventie[]): void {
+  for (const i of items) {
+    const t = i.kostenToelichting;
+    if (t != null && t.length > KOSTEN_TOELICHTING_MAX_LEN) {
+      throw new Error(
+        `Interventie ${i.id}: kostenToelichting ${t.length} tekens (max ${KOSTEN_TOELICHTING_MAX_LEN})`,
+      );
+    }
+  }
+}
+
 export function assertInterventieBundles(items: Interventie[]): void {
   assertInterventieDefinitiefCompleet(items);
   assertTweeKeuzesPerRonde(items);
   assertEchoBronnenBestaan(items);
+  assertKostenToelichtingLengte(items);
 }

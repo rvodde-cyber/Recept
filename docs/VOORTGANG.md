@@ -1,6 +1,10 @@
 # Voortgang Recept
 
-Laatst bijgewerkt: **3 december 2026** (bundel 3/3b: compact instrument, kaarten, trailerbewijs, teksten deel 2).
+Laatst bijgewerkt: **3 december 2026** (bundel 6a: kostentoelichting op besluitkaarten).
+
+## Afgerond (bundel 6a)
+
+- **Kostentoelichting:** optioneel veld op interventies; zes kaarten A1/A2; weergave op `BesluitPhase`; voorsteltabel 32 kaarten voor Richard (`docs/KOSTENTOELICHTING-VOORSTEL.md`); tests `kostenToelichting.test.tsx`.
 
 ## Afgerond in deze sessie
 

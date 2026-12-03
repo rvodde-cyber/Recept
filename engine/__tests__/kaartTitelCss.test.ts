@@ -5,6 +5,14 @@ import { describe, expect, it } from 'vitest';
 const CSS = join(resolve(import.meta.dirname, '../..'), 'src', 'styles', 'recept.css');
 
 describe('besliskaarten @ smal', () => {
+  it('.cardt .kosten-toelichting gebruikt break-word en hyphens: manual', () => {
+    const css = readFileSync(CSS, 'utf8');
+    const block = css.slice(css.indexOf('.cardt .kosten-toelichting'));
+    expect(block).toMatch(/overflow-wrap:\s*break-word/);
+    expect(block).toMatch(/hyphens:\s*manual/);
+    expect(block).not.toMatch(/\.cardt \.kosten-toelichting[\s\S]{0,120}hyphens:\s*auto/);
+  });
+
   it('.cardt .t gebruikt break-word en hyphens: manual', () => {
     const css = readFileSync(CSS, 'utf8');
     const block = css.slice(css.indexOf('.cardt .t'));

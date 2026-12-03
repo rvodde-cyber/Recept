@@ -1,3 +1,4 @@
+import { INTERVENTIE_BY_ID } from '@data/interventies/all';
 import { usesInterventieMotor } from '@data/episodes/motor';
 import { budgetVoorRonde } from '@data/interventies/vertaaltabel';
 import { episodeMeta, type EpisodeId } from '@data/episodes/meta';
@@ -115,6 +116,11 @@ export function BesluitPhase({ state, dispatch }: { state: GameUiState; dispatch
                       ? `levert ${eur(-kostEur(k.kosten))} op`
                       : eur(kostEur(k.kosten))}
                 </span>
+                {interventie && INTERVENTIE_BY_ID[k.id]?.kostenToelichting ? (
+                  <span className="kosten-toelichting" lang="nl">
+                    Kosten: {INTERVENTIE_BY_ID[k.id]!.kostenToelichting}
+                  </span>
+                ) : null}
               </button>
             );
           })}

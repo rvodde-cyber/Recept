@@ -17,6 +17,9 @@ export type VerborgenEffect = {
 
 export type InterventieEcho = { bron: string; tekst: string };
 
+/** Max lengte `kostenToelichting` (alleen weergave op besluitkaart; niet in motor/export). */
+export const KOSTEN_TOELICHTING_MAX_LEN = 90;
+
 export type Interventie = {
   id: string;
   episode: 1 | 2 | 3 | 4 | 5;
@@ -24,6 +27,8 @@ export type Interventie = {
   nummer: string;
   naam: string;
   omschrijving: string;
+  /** Korte uitleg wat in het bedrag zit (uren, advies, …); max. 90 tekens. */
+  kostenToelichting?: string;
   kostenCategorie: '€' | '€€' | '€€€';
   anker: string;
   effect: MeterEffect;

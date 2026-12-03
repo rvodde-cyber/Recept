@@ -42,6 +42,10 @@ Voorbeelden bij budget 8 punten en kosten €/€€/€€€ (3 / 5 / 6 punten
 - Kaart €€€: **`f 600.000,–`** / **`€ 600.000`**
 - HUD: **`Budget ronde 1: f 800.000,–`** (interventie, één regel)
 
+### Kostentoelichting op besluitkaarten (A1–A3, A5)
+
+Optioneel veld `kostenToelichting` op `Interventie` (`data/interventies/types.ts`, max. 90 tekens). Alleen weergave in `BesluitPhase`: één regel onder het bedrag, voorvoegsel **Kosten:** , gedempt (` .cardt .kosten-toelichting`). Zit **niet** in motor, export, golden of `rounds.schema`. Zes pilotkaarten in A1/A2; voorstel voor de rest: `docs/KOSTENTOELICHTING-VOORSTEL.md`.
+
 Toegankelijk: `formatBedragToegankelijk` → `800.000 gulden` / `800.000 euro`.
 
 De euro in de echte wereld kwam in 2002; tussen A2 en A3 zit de **symbolische** overgang in het spel. Zo blijven budgetrest en kaartkosten vergelijkbaar tussen de delen.

@@ -361,6 +361,15 @@ input[type=range] { width: 100%; min-height: 44px; accent-color: var(--cyan); ba
 .cmp tr.tot td { border-top: 2px solid var(--ink); font-weight: 600; }
 .tablebox { overflow-x: auto; }
 .cardt .eur { display: block; font-family: var(--data); font-size: 13px; color: var(--ink); margin-top: 8px; }
+.cardt .kosten-toelichting {
+  display: block;
+  font-size: 12px;
+  color: var(--soft);
+  margin-top: 4px;
+  overflow-wrap: break-word;
+  hyphens: manual;
+  word-break: normal;
+}
 .vd { border: 1px solid var(--line); background: var(--panel-2); padding: 10px 12px; }
 .vd .k { font-family: var(--data); font-size: 12px; color: var(--soft); display: block; }
 .vd .v { font-family: var(--data); font-size: 24px; display: block; line-height: 1.15; }
