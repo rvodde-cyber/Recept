@@ -34,7 +34,7 @@ export const TRAILER_RONDE_1: FilmScript = {
     { at: 200, kind: 'text', text: '2026  /  TILBURG' },
     { at: 3200, kind: 'blank' },
     { at: 3800, kind: 'shot', img: 'W4', zoom: 'in' },
-    { at: 3800, kind: 'sub', who: 'ANS', text: 'Ik weet niet wat de norm vandaag is.' },
+    { at: 3800, kind: 'sub', who: 'ANS', text: 'Ik weet niet wat de productienorm vandaag is.' },
     { at: 7200, kind: 'shot', img: 'T4', zoom: 'pan' },
     { at: 7800, kind: 'ui', ui: 'norm' },
     { at: 8400, kind: 'tick' },

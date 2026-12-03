@@ -205,8 +205,9 @@ export function IntroPhase({ state, dispatch }: { state: GameUiState; dispatch: 
         </p>
         <h4>DE SITUATIE</h4>
         <p className="body">
-          Maandagochtend, 09:14 uur. Het verzuim is weer gestegen. Ploegleider Ans weet ’s ochtends niet wat de norm die
-          dag wordt. En ergens in een la ligt de eerste order voor een defensietoepassing, nog ongeopend. Je neef Marco
+          Maandagochtend, 09:14 uur. Het verzuim is weer gestegen. Ploegleider Ans weet ’s ochtends niet wat de
+          productienorm die dag wordt (het aantal stuks dat per uur gehaald moet worden). En ergens in een la ligt de
+          eerste order voor een defensietoepassing, nog ongeopend. Je neef Marco
           wil vrijdag een plan zien, en heeft € 1,5 miljoen om het mee te betalen.
         </p>
         {content.overstapUitleg ? (

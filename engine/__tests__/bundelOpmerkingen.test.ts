@@ -15,7 +15,7 @@ const HINTS: Record<1 | 2 | 3 | 4 | 5, string> = {
   1: 'Let op wat er aan de familietafel wordt gezegd en wat niet. Wie is erbij, en wie kan niet meebeslissen? Ook wat niet wordt gezegd, heeft invloed.',
   2: 'Eerst maakte je als medewerker een compleet worstenbroodje, waar je trots op kon zijn. Nu is je werk teruggebracht tot steeds dezelfde handeling aan een lopende band. Bedenk eens wat dat met mensen doet.',
   3: 'Aan de vergadertafel praten sommige mensen veel en zwijgen anderen. Bedenk eens waarom iemand zwijgt, en wat jullie daardoor niet te horen krijgen.',
-  4: 'Het dashboard laat cijfers zien. Bedenk eens wie die cijfers heeft ingevoerd, en wie er in deze cijfers niet in voorkomt.',
+  4: 'Het dashboard laat cijfers zien. Waar komen deze cijfers vandaan, en wie heeft ze ingevoerd? En wat wordt er niet gemeten, terwijl het voor jullie wel belangrijk is?',
   5: 'In dit bedrijf wordt alles gemeten. Bedenk eens wat zich niet laat meten, en wat daarvan nog over is sinds de schuur.',
 };
 

@@ -18,7 +18,7 @@ export const BEGRIPPEN: Begrip[] = [
     uitleg: 'Het MT rond Harrie: Harrie, Lies, Gerrit, Marco, Sanne en anderen. Jullie beslissen het budget; zij adviseren, werken tegen of zwijgen.',
   },
   { term: 'OR', uitleg: 'De ondernemingsraad: die vertegenwoordigt de medewerkers richting de directie.' },
-  { term: 'TEMPO', uitleg: 'Het sturingssysteem dat op de vloer het werktempo en de norm bepaalt.' },
+  { term: 'TEMPO', uitleg: 'Het sturingssysteem dat op de vloer het werktempo en de productienorm (het aantal stuks per uur) bepaalt.' },
   { term: 'PILOT', uitleg: 'Het algoritme dat de leiding advies geeft. Jullie mogen het volgen of zelf wegen.' },
   {
     term: 'Interventie',

@@ -136,13 +136,13 @@ export const PERSONEN: Persoon[] = [
     naam: 'Ans Willems',
     leeftijd: 57,
     rol: 'Ploegleider',
-    tekst: 'Ploegleider op de vloer. Zij voert de normen uit die TEMPO bepaalt.',
+    tekst: 'Ploegleider op de vloer. Zij voert de productienormen uit die TEMPO bepaalt.',
     portretAlt: 'Portret van Ans Willems, ploegleider',
     afleveringen: {
       4: {
         leeftijd: 57,
         rol: 'Ploegleider',
-        tekst: 'Ploegleider op de vloer. Zij voert de normen uit die TEMPO bepaalt.',
+        tekst: 'Ploegleider op de vloer. Zij voert de productienormen uit die TEMPO bepaalt.',
         portret: 'P-ANS-2026',
       },
     },

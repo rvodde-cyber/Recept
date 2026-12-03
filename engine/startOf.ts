@@ -42,7 +42,7 @@ export function startOf(roundNum: number, ctx: GameContext): RoundStartSnapshot 
   };
   if (has(cards1, 'D')) {
     shock.tempo = 4;
-    notes.push('De ploeg beslist sinds ronde 1 mee over de norm: de nieuwe drukte komt minder hard aan.');
+    notes.push('De ploeg beslist sinds ronde 1 mee over de productienorm: de nieuwe drukte komt minder hard aan.');
   }
   if (has(cards1, 'B')) {
     shock.controle = (shock.controle ?? 0) + 4;

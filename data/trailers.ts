@@ -46,7 +46,7 @@ export const EPISODE_TRAILERS: Record<EpisodeId, EpisodeTrailerDef> = {
         tekst: t('Rond 2020 zocht Defensie productiecapaciteit voor drones. Ze kwamen bij Van Gorp uit.'),
       },
       { code: 'L4', ms: 3000, beweging: 'in', tekst: t('Alles wordt gemeten.') },
-      { code: 'TR4-4', ms: 3000, beweging: 'in', tekst: t('De norm komt van het systeem. Ans voert hem uit.') },
+      { code: 'TR4-4', ms: 3000, beweging: 'in', tekst: t('De productienorm komt van het systeem. Ans voert hem uit.') },
       { code: 'TR4-5', ms: 4000, beweging: 'pan-links', tekst: t('De meeste flexkrachten zijn namen op een lijst.') },
     ],
     titelkaart: { deel: 'Deel 4', naam: 'Het dashboard liegt niet', jaar: 2026, ms: 4000 },

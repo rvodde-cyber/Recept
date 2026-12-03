@@ -78,7 +78,7 @@ describe('interventies data', () => {
       'Vitaliteitsweek',
       'Aanwezigheidsbonus',
       'Flexkrachten',
-      'TEMPO-norm begrenzen',
+      'TEMPO-productienorm begrenzen',
       'Coaching en extra ploegleider',
     ]);
     const r2 = ROUNDS[2].cards.map((c) => c.t);

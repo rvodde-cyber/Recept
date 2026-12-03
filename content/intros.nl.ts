@@ -41,8 +41,8 @@ export const INTRO_TEKSTEN: Record<1 | 2 | 3 | 4 | 5, IntroBlok> = {
     geschiedenis:
       'Van Gorp Drones, Vossenberg, Tilburg. Geen lopende band meer, maar robotarmen en schermen vol grafieken. Sturingssysteem TEMPO bepaalt het tempo op de vloer tot op de seconde, algoritme PILOT fluistert de leiding advies in het oor. Harrie is 71, president-commissaris, en zit zaterdagavond aan zijn eigen verjaardagstaart terwijl niemand aan tafel van zijn telefoon opkijkt.',
     uitdagingen:
-      'Maandagochtend, 09:14 uur. Het verzuim is weer gestegen. Ploegleider Ans weet \'s ochtends niet wat de norm die dag wordt. En ergens in een la ligt de eerste order voor een defensietoepassing, nog ongeopend. Marco wil vrijdag een plan zien, en maar 1,5 miljoen euro om het mee te betalen.',
-    hint: 'Het dashboard laat cijfers zien. Bedenk eens wie die cijfers heeft ingevoerd, en wie er in deze cijfers niet in voorkomt.',
+      'Maandagochtend, 09:14 uur. Het verzuim is weer gestegen. Ploegleider Ans weet \'s ochtends niet wat de productienorm die dag wordt (het aantal stuks dat per uur gehaald moet worden). En ergens in een la ligt de eerste order voor een defensietoepassing, nog ongeopend. Marco wil vrijdag een plan zien, en maar 1,5 miljoen euro om het mee te betalen.',
+    hint: 'Het dashboard laat cijfers zien. Waar komen deze cijfers vandaan, en wie heeft ze ingevoerd? En wat wordt er niet gemeten, terwijl het voor jullie wel belangrijk is?',
     hintRonde2:
       'Er komen steeds meer regels en formulieren. Bedenk eens wie daar last van heeft, en wie er eigenlijk om gevraagd heeft.',
     opdracht:

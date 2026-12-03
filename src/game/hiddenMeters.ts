@@ -42,7 +42,7 @@ export function applyHiddenAfterRound(
   if (round === 1) {
     if (has(c, 'D')) {
       mm += 8;
-      pushLog(wm, 8, 'De norm begrensd en de ploeg laten meebeslissen');
+      pushLog(wm, 8, 'De productienorm begrensd en de ploeg laten meebeslissen');
     }
     if (has(c, 'E')) {
       mm += 6;

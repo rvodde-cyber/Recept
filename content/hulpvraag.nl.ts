@@ -108,7 +108,7 @@ const ITEMS: Record<EpisodeId, HulpvraagItem> = {
     titel: 'Ruben wil niet meer',
     verhaal: [
       'In de dronefabriek bij Vossenberg bouwt Ruben al drie jaar aan de besturing. Sinds kort gaan er drones naar Defensie. Ruben heeft gewetensbezwaren: hij wil niet werken aan oorlogswapens en vraagt of hij aan iets anders kan werken.',
-      'Harrie, inmiddels eenenzeventig, legt het voor aan {naam}. "Op het dashboard staat hij op oranje, onder de norm. Erik zegt: dat is gewoon een cijfer. Mogen wij hem niet ontslaan wegens werkweigering? Maar de jongen levert goed werk, alleen niet hieraan. Ik weet het echt niet. Ik wil hem niet kwijt, en ik wil ook niemand dwingen."',
+      'Harrie, inmiddels eenenzeventig, legt het voor aan {naam}. "Op het dashboard staat hij op oranje, onder de productienorm. Erik zegt: dat is gewoon een cijfer. Mogen wij hem niet ontslaan wegens werkweigering? Maar de jongen levert goed werk, alleen niet hieraan. Ik weet het echt niet. Ik wil hem niet kwijt, en ik wil ook niemand dwingen."',
       '"Kun jij dit uitzoeken? Mogen we hem ontslaan als hij weigert, en wat mogen we van hem vragen?"',
     ],
     slotvraag: 'Wat mag een bedrijf van Ruben vragen, en wat mag een cijfer over hem zeggen?',

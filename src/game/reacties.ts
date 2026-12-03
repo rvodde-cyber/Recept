@@ -67,7 +67,7 @@ export function reactiesVoorRonde(state: GameUiState, res: ComputeResult): Beric
         channel: 'p',
         van: 'Ans Willems',
         delay: 0,
-        tekst: 'We mogen meebeslissen over de norm? Dat heeft nog nooit iemand gevraagd.',
+        tekst: 'We mogen meebeslissen over de productienorm? Dat heeft nog nooit iemand gevraagd.',
       });
     }
   } else {
