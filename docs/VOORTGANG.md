@@ -1,9 +1,13 @@
 # Voortgang Recept
 
-Laatst bijgewerkt: **3 december 2026** (jongeren-norm + trailer-laden + 4G-meting).
+Laatst bijgewerkt: **3 december 2026** (bundel 3/3b: compact instrument, kaarten, trailerbewijs, teksten deel 2).
 
 ## Afgerond in deze sessie
 
+- **Compact instrument ≤480 px:** strip 4-in-1-rij in `instrument-mobile-slot`; verschil kort; TaskBar-doel ≤700 px op 360 (`taskbarY360.test.ts`).
+- **Besliskaarten:** `hyphens: manual`, `break-word`, grid `align-items: start`; budgetkop marge rechts.
+- **Trailer:** screenshots laadstand (`02-trailer-laadstand.png`, vertraagd beeld) + `02b-trailer-eerste-beeld.png`; meting poster vs eerste decode in `METING-4G.md`.
+- **Teksten deel 2:** uitkomstkop per ronde (`uitkomstInterventieKop`); terugblik patroon evenwicht; kop *Achter de schermen* (geen wijziging).
 - **Afleveringstrailer:** geen preload alle shots; posterlaadstand + Overslaan meteen; jpg-first via `data/trailerBeeldFormaat.ts`; timeout 5 s eerste beeld; tests `episodeTrailerPhase.test.ts`.
 - **Uitkomst-knoppen:** `src/lib/uitkomstEindeCopy.ts` (ronde 1 vs laatste ronde).
 - **Spelerteksten:** Opvolging bevestiging; uitleg stappen t.o.v. einde-knop; geen TODO meer zichtbaar op opvolging.

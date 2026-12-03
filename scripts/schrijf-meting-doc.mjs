@@ -39,7 +39,9 @@ const body = `# Meting mobiel — trage en snelle 4G
 | --- | --- | --- | --- |
 | 1 | Landingspagina zichtbaar (\`h1.landing-title\`) | ${fmtMs(s.landingMs)} | ${fmtMs(f.landingMs)} |
 | 2 | Bytes over de draad tot dat moment (encoded, alleen eerste load) | ${fmtKb(s.transferBytes)} | ${fmtKb(f.transferBytes)} |
-| 3 | Start aflevering 1 → eerste trailerbeeld of poster | ${fmtMs(s.trailerVisibleMs)} | ${fmtMs(f.trailerVisibleMs)} |
+| 3a | Start aflevering 1 → poster zichtbaar (titelkaart + Overslaan) | ${fmtMs(s.trailerPosterMs ?? s.trailerVisibleMs)} | ${fmtMs(f.trailerPosterMs ?? f.trailerVisibleMs)} |
+| 3b | Start aflevering 1 → eerste trailerbeeld gedecodeerd | ${fmtMs(s.trailerImgDecodedMs)} | ${fmtMs(f.trailerImgDecodedMs)} |
+| 3c | Bytes trailer-tijdlijn tot eerste beeld gedecodeerd | ${fmtKb(s.trailerEncodedBytes)} | ${fmtKb(f.trailerEncodedBytes)} |
 | 4 | Overslaan → introscherm zichtbaar | ${fmtMs(s.introMs)} | ${fmtMs(f.introMs)} |
 | 5 | Cold-open overslaan → eerste interventiekaart (besluit) | ${fmtMs(s.keuzeMs)} | ${fmtMs(f.keuzeMs)} |
 
@@ -64,7 +66,8 @@ ${JSON.stringify(data.fast4g.runs, null, 2)}
 | Norm | Doel | Trage 4G nu |
 | --- | --- | --- |
 | Landingspagina bruikbaar | ≤ ~3 s tot titel zichtbaar | ${s.landingMs <= 3000 ? '**haalt norm**' : '**boven norm**'} (${fmtMs(s.landingMs)}) |
-| Geen leeg scherm trailer | ≤ ~2 s zonder UI | **haalt norm** (poster + Overslaan direct; eerste beeld ~${fmtMs(s.trailerVisibleMs)}) |
+| Geen leeg scherm trailer (poster) | ≤ ~2 s zonder UI | ${(s.trailerPosterMs ?? s.trailerVisibleMs) <= 2000 ? '**haalt norm**' : '**boven norm**'} (poster ~${fmtMs(s.trailerPosterMs ?? s.trailerVisibleMs)}) |
+| Eerste trailerbeeld gedecodeerd | monitoren | ~${fmtMs(s.trailerImgDecodedMs)} trage 4G |
 | Eerste interactieve stap na start | monitoren; geen harde norm | ${fmtMs(s.keuzeMs)} tot besluitkaart |
 
 Aanbevolen vervolg: asset-splitting / lazy fonts perioden pas na trailer; \`index-*.js\` nog ~529 KB (build-log).
@@ -74,10 +77,13 @@ Aanbevolen vervolg: asset-splitting / lazy fonts perioden pas na trailer; \`inde
 | Bestand | Scherm |
 | --- | --- |
 | \`docs/screens/mobiel/01-landingspagina.png\` | Start |
-| \`docs/screens/mobiel/02-trailer-laadstand.png\` | Trailer (poster of eerste shot) |
+| \`docs/screens/mobiel/02-trailer-laadstand.png\` | Trailer poster (titelkaart + Overslaan, vóór eerste shot) |
+| \`docs/screens/mobiel/02b-trailer-eerste-beeld.png\` | Trailer eerste shot gedecodeerd |
 | \`docs/screens/mobiel/03-introscherm.png\` | Intro na Overslaan |
 | \`docs/screens/mobiel/04-onderzoek-kasboek.png\` | Onderzoek + instrument/kasboek in shell |
 | \`docs/screens/mobiel/05-eerste-keuze.png\` | Besluit, eerste kaarten |
+| \`docs/screens/mobiel/08-a1-onderzoek-360.png\` | A1 onderzoek — stappenbalk + stapkaart + kasboek |
+| \`docs/screens/mobiel/09-a1-besluit-360.png\` | A1 besluit — stappenbalk + stapkaart + kaarten |
 
 ## 360 px — overlappinge / afkap (visuele check ${datum})
 
@@ -86,6 +92,7 @@ Aanbevolen vervolg: asset-splitting / lazy fonts perioden pas na trailer; \`inde
 - **Intro:** tekstkolom leesbaar; geen horizontale overflow.
 - **Onderzoek / kasboek:** instrumenttegels wrapt; rondebalk in shell kan op smalle breedte drukken — labels kort houden (zie \`docs/INSTRUMENTEN.md\`).
 - **Besluit:** kaarten onder elkaar; geen tekstafkap op kaarttitels in A1-set.
+- **Stappenbalk (08/09):** horizontaal scrollbaar op 360 px; labels KIJK / ONDERZOEK / BESLIS / LEG UIT leesbaar; stapkaart boven fase-inhoud.
 
 ## Cache-headers (build)
 

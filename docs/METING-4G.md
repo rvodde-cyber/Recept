@@ -18,11 +18,13 @@
 
 | # | Meetpunt | Trage 4G (mediaan) | Snelle 4G (mediaan) |
 | --- | --- | --- | --- |
-| 1 | Landingspagina zichtbaar (`h1.landing-title`) | 1.55 s (1549 ms) | 0.44 s (439 ms) |
-| 2 | Bytes over de draad tot dat moment (encoded, alleen eerste load) | 175.8 KB | 175.8 KB |
-| 3 | Start aflevering 1 → eerste trailerbeeld of poster | 0.19 s (188 ms) | 0.07 s (65 ms) |
-| 4 | Overslaan → introscherm zichtbaar | 0.11 s (113 ms) | 0.05 s (52 ms) |
-| 5 | Cold-open overslaan → eerste interventiekaart (besluit) | 0.66 s (661 ms) | 0.29 s (294 ms) |
+| 1 | Landingspagina zichtbaar (`h1.landing-title`) | 1.57 s (1566 ms) | 0.45 s (445 ms) |
+| 2 | Bytes over de draad tot dat moment (encoded, alleen eerste load) | 177.8 KB | 177.8 KB |
+| 3a | Start aflevering 1 → poster zichtbaar (titelkaart + Overslaan) | 0.20 s (205 ms) | 0.09 s (86 ms) |
+| 3b | Start aflevering 1 → eerste trailerbeeld gedecodeerd | 2.33 s (2329 ms) | 0.51 s (511 ms) |
+| 3c | Bytes trailer-tijdlijn tot eerste beeld gedecodeerd | 522.6 KB | 512.3 KB |
+| 4 | Overslaan → introscherm zichtbaar | 0.25 s (250 ms) | 0.06 s (59 ms) |
+| 5 | Cold-open overslaan → eerste interventiekaart (besluit) | 1.19 s (1188 ms) | 0.33 s (331 ms) |
 
 *Meetpunt 5 omvat bewuste taps (cold-briefing, ronde-trailer overslaan via “Naar de scène”, Stop, minimaal onderzoek). Het is geen puur passieve laadtijd.*
 
@@ -33,25 +35,43 @@
 ```json
 [
   {
-    "landingMs": 1549,
-    "transferBytes": 179982,
-    "trailerVisibleMs": 188,
-    "introMs": 136,
-    "keuzeMs": 716
+    "landingMs": 1613,
+    "transferBytes": 182045,
+    "menuBgMs": 19,
+    "cacheLandingMs": 472,
+    "trailerVisibleMs": 220,
+    "trailerPosterMs": 220,
+    "trailerImgDecodedMs": 2260,
+    "trailerEncodedBytes": 530631,
+    "introMs": 332,
+    "keuzeMs": 1454,
+    "episodeCardIndex": 0
   },
   {
-    "landingMs": 1632,
-    "transferBytes": 179982,
-    "trailerVisibleMs": 200,
-    "introMs": 108,
-    "keuzeMs": 661
+    "landingMs": 1566,
+    "transferBytes": 182045,
+    "menuBgMs": 18,
+    "cacheLandingMs": 483,
+    "trailerVisibleMs": 205,
+    "trailerPosterMs": 205,
+    "trailerImgDecodedMs": 2329,
+    "trailerEncodedBytes": 538131,
+    "introMs": 250,
+    "keuzeMs": 1109,
+    "episodeCardIndex": 0
   },
   {
-    "landingMs": 1535,
-    "transferBytes": 179982,
-    "trailerVisibleMs": 186,
-    "introMs": 113,
-    "keuzeMs": 644
+    "landingMs": 1555,
+    "transferBytes": 182045,
+    "menuBgMs": 16,
+    "cacheLandingMs": 466,
+    "trailerVisibleMs": 176,
+    "trailerPosterMs": 176,
+    "trailerImgDecodedMs": 2335,
+    "trailerEncodedBytes": 535131,
+    "introMs": 192,
+    "keuzeMs": 1188,
+    "episodeCardIndex": 0
   }
 ]
 ```
@@ -61,25 +81,43 @@
 ```json
 [
   {
-    "landingMs": 445,
-    "transferBytes": 179982,
+    "landingMs": 443,
+    "transferBytes": 182045,
+    "menuBgMs": 7,
+    "cacheLandingMs": 237,
     "trailerVisibleMs": 61,
-    "introMs": 53,
-    "keuzeMs": 292
+    "trailerPosterMs": 61,
+    "trailerImgDecodedMs": 534,
+    "trailerEncodedBytes": 524631,
+    "introMs": 59,
+    "keuzeMs": 380,
+    "episodeCardIndex": 0
   },
   {
-    "landingMs": 427,
-    "transferBytes": 179982,
-    "trailerVisibleMs": 65,
-    "introMs": 52,
-    "keuzeMs": 294
+    "landingMs": 463,
+    "transferBytes": 182045,
+    "menuBgMs": 9,
+    "cacheLandingMs": 240,
+    "trailerVisibleMs": 86,
+    "trailerPosterMs": 86,
+    "trailerImgDecodedMs": 510,
+    "trailerEncodedBytes": 521631,
+    "introMs": 60,
+    "keuzeMs": 331,
+    "episodeCardIndex": 0
   },
   {
-    "landingMs": 439,
-    "transferBytes": 179982,
-    "trailerVisibleMs": 65,
-    "introMs": 51,
-    "keuzeMs": 295
+    "landingMs": 445,
+    "transferBytes": 182045,
+    "menuBgMs": 8,
+    "cacheLandingMs": 234,
+    "trailerVisibleMs": 86,
+    "trailerPosterMs": 86,
+    "trailerImgDecodedMs": 511,
+    "trailerEncodedBytes": 536631,
+    "introMs": 56,
+    "keuzeMs": 302,
+    "episodeCardIndex": 0
   }
 ]
 ```
@@ -88,9 +126,10 @@
 
 | Norm | Doel | Trage 4G nu |
 | --- | --- | --- |
-| Landingspagina bruikbaar | ≤ ~3 s tot titel zichtbaar | **haalt norm** (1.55 s (1549 ms)) |
-| Geen leeg scherm trailer | ≤ ~2 s zonder UI | **haalt norm** (poster + Overslaan direct; eerste beeld ~0.19 s (188 ms)) |
-| Eerste interactieve stap na start | monitoren; geen harde norm | 0.66 s (661 ms) tot besluitkaart |
+| Landingspagina bruikbaar | ≤ ~3 s tot titel zichtbaar | **haalt norm** (1.57 s (1566 ms)) |
+| Geen leeg scherm trailer (poster) | ≤ ~2 s zonder UI | **haalt norm** (poster ~0.20 s (205 ms)) |
+| Eerste trailerbeeld gedecodeerd | monitoren | ~2.33 s (2329 ms) trage 4G |
+| Eerste interactieve stap na start | monitoren; geen harde norm | 1.19 s (1188 ms) tot besluitkaart |
 
 Aanbevolen vervolg: asset-splitting / lazy fonts perioden pas na trailer; `index-*.js` nog ~529 KB (build-log).
 
@@ -99,10 +138,13 @@ Aanbevolen vervolg: asset-splitting / lazy fonts perioden pas na trailer; `index
 | Bestand | Scherm |
 | --- | --- |
 | `docs/screens/mobiel/01-landingspagina.png` | Start |
-| `docs/screens/mobiel/02-trailer-laadstand.png` | Trailer (poster of eerste shot) |
+| `docs/screens/mobiel/02-trailer-laadstand.png` | Trailer poster (titelkaart + Overslaan, vóór eerste shot) |
+| `docs/screens/mobiel/02b-trailer-eerste-beeld.png` | Trailer eerste shot gedecodeerd |
 | `docs/screens/mobiel/03-introscherm.png` | Intro na Overslaan |
 | `docs/screens/mobiel/04-onderzoek-kasboek.png` | Onderzoek + instrument/kasboek in shell |
 | `docs/screens/mobiel/05-eerste-keuze.png` | Besluit, eerste kaarten |
+| `docs/screens/mobiel/08-a1-onderzoek-360.png` | A1 onderzoek — stappenbalk + stapkaart + kasboek |
+| `docs/screens/mobiel/09-a1-besluit-360.png` | A1 besluit — stappenbalk + stapkaart + kaarten |
 
 ## 360 px — overlappinge / afkap (visuele check 3 december 2026)
 
@@ -111,6 +153,7 @@ Aanbevolen vervolg: asset-splitting / lazy fonts perioden pas na trailer; `index
 - **Intro:** tekstkolom leesbaar; geen horizontale overflow.
 - **Onderzoek / kasboek:** instrumenttegels wrapt; rondebalk in shell kan op smalle breedte drukken — labels kort houden (zie `docs/INSTRUMENTEN.md`).
 - **Besluit:** kaarten onder elkaar; geen tekstafkap op kaarttitels in A1-set.
+- **Stappenbalk (08/09):** horizontaal scrollbaar op 360 px; labels KIJK / ONDERZOEK / BESLIS / LEG UIT leesbaar; stapkaart boven fase-inhoud.
 
 ## Cache-headers (build)
 

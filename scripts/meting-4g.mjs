@@ -216,8 +216,10 @@ export async function runMeasurement(chromium) {
   await shotPage.screenshot({ path: join(shotDir, '01-landingspagina.png'), fullPage: true });
   await shotPage.fill('#pname', 'Testteam');
   await shotPage.locator('.landing-ep-card').first().click();
-  await shotPage.waitForSelector('.episode-trailer__title-mark, .episode-trailer__media img');
+  await shotPage.waitForSelector('.episode-trailer__title-mark', { timeout: 60_000 });
   await shotPage.screenshot({ path: join(shotDir, '02-trailer-laadstand.png'), fullPage: true });
+  await waitTrailerImgDecoded(shotPage);
+  await shotPage.screenshot({ path: join(shotDir, '02b-trailer-eerste-beeld.png'), fullPage: true });
   await shotPage.click('.episode-trailer__skip');
   await shotPage.waitForSelector('.intro-split, .intro-in');
   await shotPage.screenshot({ path: join(shotDir, '03-introscherm.png'), fullPage: true });
