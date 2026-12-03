@@ -9,8 +9,11 @@ import { eindeAfleveringNaPauzekaart, eindeNaHulpvraag } from '../../src/game/hu
 import { saveHulpvraagTonen } from '../../src/lib/onderwijsSettings';
 import { saveNabesprekingActief } from '../../src/lib/nabesprekingSettings';
 import { bewaarTerugblikDeel } from '../../src/game/terugblik/opslag';
+import { buildKeuzeRegels } from '../../src/game/terugblik/keuzeWoorden';
 import { computeTerugblikDeel } from '../../src/game/terugblik/regels';
+import { patroonTekst, PATROON_TEKSTEN } from '../../src/game/terugblik/teksten';
 import { RodeDraadPhase } from '../../src/screens/phases/RodeDraadPhase';
+import { RODE_DRAAD_KAARTEN } from '../../scripts/rodeDraadSeedData';
 import { UiModalsProvider } from '../../src/context/UiModalsContext';
 import { RODE_DRAAD_MAX, RODE_DRAAD_VRAGEN } from '../../src/game/rodeDraadAntwoord';
 
@@ -135,6 +138,70 @@ describe('rodedraad — scherm en opslag', () => {
       expect(ta.id).toBe(`rodedraad-antwoord-${i}`);
       expect(labels[i]?.getAttribute('for')).toBe(ta.id);
     });
+    act(() => root.unmount());
+  });
+
+  it('toont kaartnamen en geen placeholder-teksten', () => {
+    for (const episode of [1, 2, 3, 4, 5] as const) {
+      const pick = RODE_DRAAD_KAARTEN[episode];
+      const s = freshEpisode(episode);
+      s.rounds[1].cards = [...pick.r1];
+      s.rounds[2].cards = [...pick.r2];
+      bewaarTerugblikDeel(computeTerugblikDeel(s), buildKeuzeRegels(s));
+    }
+    window.history.replaceState({}, '', '/?docent=1');
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const state = { ...freshEpisode(5), phase: 'rodedraad' as const };
+    act(() => {
+      root.render(
+        <UiModalsProvider onExitMenu={() => {}}>
+          <RodeDraadPhase state={state} dispatch={() => {}} />
+        </UiModalsProvider>,
+      );
+    });
+    expect(container.textContent).toContain('Pauzeruimte en koffiecorner opknappen');
+    expect(container.textContent).toContain('TEMPO-productienorm begrenzen');
+    expect(container.textContent).not.toMatch(/interventies in gewone taal/);
+    expect(container.textContent).not.toMatch(/Geen keuzes bewaard/);
+    act(() => root.unmount());
+  });
+
+  it('patroonobservaties kunnen per deel verschillen', () => {
+    const obs = new Set<string>();
+    for (const episode of [1, 2, 3, 4, 5] as const) {
+      const pick = RODE_DRAAD_KAARTEN[episode];
+      const s = freshEpisode(episode);
+      s.rounds[1].cards = [...pick.r1];
+      s.rounds[2].cards = [...pick.r2];
+      const r = computeTerugblikDeel(s);
+      obs.add(patroonTekst(r.kant, r.tellingen).observatie);
+    }
+    expect(obs.size).toBeGreaterThanOrEqual(3);
+    expect(obs).toContain(PATROON_TEKSTEN.mens.observatie);
+    expect(obs).toContain(PATROON_TEKSTEN.resultaat.observatie);
+  });
+
+  it('spelersmodus: geen export en geen docentblok', () => {
+    const pick = RODE_DRAAD_KAARTEN[1];
+    const s = freshEpisode(1);
+    s.rounds[1].cards = [...pick.r1];
+    s.rounds[2].cards = [...pick.r2];
+    bewaarTerugblikDeel(computeTerugblikDeel(s), buildKeuzeRegels(s));
+    window.history.replaceState({}, '', '/');
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    act(() => {
+      root.render(
+        <UiModalsProvider onExitMenu={() => {}}>
+          <RodeDraadPhase state={{ ...freshEpisode(5), phase: 'rodedraad' }} dispatch={() => {}} />
+        </UiModalsProvider>,
+      );
+    });
+    expect(container.textContent).not.toMatch(/Exporteer keuzeketen/);
+    expect(container.querySelector('.docent-only')).toBeNull();
     act(() => root.unmount());
   });
 });

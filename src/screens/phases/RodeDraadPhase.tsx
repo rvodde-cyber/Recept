@@ -61,9 +61,7 @@ export function RodeDraadPhase({ state, dispatch }: { state: GameUiState; dispat
                   <li key={line.slice(0, 64)}>{line}</li>
                 ))}
               </ul>
-            ) : (
-              <p className="note">Geen keuzes bewaard voor dit deel op dit apparaat.</p>
-            )}
+            ) : null}
             <p className="body rodedraad-patroon">{patroon.observatie}</p>
           </section>
         );
